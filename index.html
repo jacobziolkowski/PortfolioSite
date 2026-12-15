@@ -6,7 +6,17 @@
   <title>Jacob Ziolkowski — Health IT, UX, and Applied IT Support</title>
   <meta name="description" content="Portfolio of Jacob Ziolkowski, an FSU ICT graduate focused on health IT, digital health UX, web administration, and applied IT support." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='30' font-weight='600' fill='%23fff'%3EJZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/inter-tight-500.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    /* Headings. Close free match for Helvetica Now Display; only weight 500 is
+       included, so anything using --display should be set to 500 */
+    @font-face {
+      font-family: "Inter Tight";
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/fonts/inter-tight-500.woff2") format("woff2");
+    }
+
     /* ── Design tokens (Apple) ───────────────────────────────────── */
     :root {
       --black:        #000000;
@@ -32,7 +42,7 @@
       --radius-tile: 18px;
       --radius-btn:  980px;
 
-      --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --text:    -apple-system, BlinkMacSystemFont, "SF Pro Text",    "Helvetica Neue", Helvetica, Arial, sans-serif;
 
       --nav-h: 56px;
@@ -56,23 +66,23 @@
     .t-hero {
       font-family: var(--display);
       font-size: clamp(44px, 7vw, 80px);
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.05;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.025em;
     }
     .t-headline {
       font-family: var(--display);
       font-size: clamp(36px, 5vw, 56px);
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.07;
-      letter-spacing: -0.28px;
+      letter-spacing: -0.02em;
     }
     .t-subhead {
       font-family: var(--display);
       font-size: clamp(19px, 2.4vw, 28px);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.14;
-      letter-spacing: 0.007em;
+      letter-spacing: -0.015em;
     }
     .t-body {
       font-family: var(--text);
@@ -110,8 +120,8 @@
     .nav-brand {
       font-family: var(--display);
       font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.2px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       color: var(--white);
       text-decoration: none;
       white-space: nowrap;
@@ -182,23 +192,20 @@
     .btn-outline-dark { color: var(--blue-dark); border-color: var(--blue-dark); }
     .btn-outline-dark:hover { background: var(--blue-dark); color: var(--black); }
 
-    /* ── Hero: image left, copy right ────────────────────────────── */
+    /* ── Hero: copy left, image right ────────────────────────────── */
     #homepage {
       position: relative;
       padding: calc(var(--nav-h) + 72px) 0 96px;
     }
-    .hero-grid {
+    /* Waves clear out behind the copy */
+    .hero-waves {
+      --mask: radial-gradient(ellipse 350px 60% at calc(50% - 265px) 52%, transparent 62%, #000 100%);
       position: absolute;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
-    }
-    .shape-grid-canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: block;
-      transform-origin: 0 0;
+      -webkit-mask-image: var(--mask);
+      mask-image: var(--mask);
     }
     #homepage .section-inner {
       position: relative;
@@ -208,18 +215,26 @@
       align-items: center;
     }
     .hero-media {
-      aspect-ratio: 8 / 7;
-      border-radius: var(--radius-tile);
+      order: 1;
+      position: relative;
+      justify-self: center;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 690 / 800;
+      border-radius: 50%;
       overflow: hidden;
       background: var(--black);
-      box-shadow: 0 0 0 1px var(--hair-dark);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.28), 0 0 0 10px var(--black);
+      touch-action: pan-y;
     }
     .hero-media img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
     }
+    /* The canvas replaces the plain photo once it can draw; the photo is the fallback */
+    .hero-media canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+    .hero-media.is-ready img { opacity: 0; }
     .hero-eyebrow {
       font-size: 14px;
       font-weight: 600;
@@ -260,9 +275,9 @@
     .card-title {
       font-family: var(--display);
       font-size: 21px;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.19;
-      letter-spacing: 0.007em;
+      letter-spacing: -0.01em;
       color: var(--near-black);
       margin-bottom: 12px;
       text-wrap: balance;
@@ -288,7 +303,18 @@
     .card-resource-link, .card-skills { display: none; }
 
     /* ── Experience slider ───────────────────────────────────────── */
-    #experience { padding: 88px 0; }
+    #experience { position: relative; padding: 88px 0; }
+    #experience .section-inner { position: relative; }
+    /* Waves clear out behind the text so it always sits on black */
+    .experience-waves {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 620px 100% at center, transparent 55%, #000 100%);
+      mask-image: radial-gradient(ellipse 620px 100% at center, transparent 55%, #000 100%);
+    }
+    .dither-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
     .slider {
       display: grid;
       grid-template-columns: 44px minmax(0, 1fr) 44px;
@@ -300,15 +326,15 @@
       height: 44px;
       border: none;
       border-radius: 50%;
-      background: transparent;
-      color: var(--gray-on-dark);
+      background: #1d1d1f;
+      color: var(--white);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
-    .slider-btn:hover { background: var(--fill-dark); color: var(--white); }
+    .slider-btn:hover { background: #3a3a3c; color: var(--white); }
     /* Slides share one grid cell so the section height never jumps */
     .slides { display: grid; }
     .slide {
@@ -316,34 +342,32 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
       visibility: hidden;
       opacity: 0;
     }
     .slide.active { visibility: visible; opacity: 1; transition: opacity 0.35s ease; }
-    .slide-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #2c2c2e;
-      color: var(--white);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 30px;
+    .slide-place {
+      font-family: var(--display);
+      font-size: clamp(27px, 3.6vw, 40px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 17em;
+      margin-bottom: 24px;
+      text-wrap: balance;
     }
     .slide-text {
-      font-family: var(--display);
-      font-size: clamp(20px, 2.6vw, 26px);
-      font-weight: 600;
-      line-height: 1.3;
-      max-width: 34em;
+      font-family: var(--text);
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 400;
+      line-height: 1.45;
+      max-width: 30em;
       margin-bottom: 28px;
       text-wrap: balance;
     }
-    .slide-name { font-size: 17px; font-weight: 600; letter-spacing: -0.374px; margin-bottom: 4px; }
+    .slide-name { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 4px; font-family: var(--display); }
     .slide-org { font-size: 14px; line-height: 1.5; letter-spacing: -0.224px; color: var(--gray-on-dark); }
     .slide-more {
       font: inherit;
@@ -440,15 +464,15 @@
     #card-expanded .card-title {
       font-size: 32px;
       line-height: 1.1;
-      letter-spacing: 0.004em;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
       padding-right: 44px;
     }
     #card-expanded .card-desc-short {
-      font-family: var(--display);
+      font-family: var(--text);
       font-size: 19px;
       line-height: 1.26;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.01em;
       color: var(--gray-on-light);
       margin-bottom: 26px;
       padding-right: 44px;
@@ -542,10 +566,10 @@
     #card-expanded .card-skills::before {
       content: "Skills applied";
       flex-basis: 100%;
-      font-family: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: -0.12px;
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0;
       color: var(--gray-on-light);
       margin-bottom: 2px;
     }
@@ -588,10 +612,11 @@
       gap: 40px 28px;
     }
     .footer-col h2, .footer-col h3 {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.224px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       margin-bottom: 16px;
+      font-family: var(--display);
     }
     .footer-col ul { list-style: none; }
     .footer-col li { margin-bottom: 10px; }
@@ -641,10 +666,21 @@
       .footer-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .footer-contact { grid-column: 1 / -1; order: -1; max-width: 480px; }
     }
+    @media (max-width: 860px) {
+      /* No room beside the text, so the waves run above and below it */
+      #experience { padding: 130px 0; }
+      .experience-waves {
+        -webkit-mask-image: linear-gradient(#000 40px, transparent 125px calc(100% - 125px), #000 calc(100% - 40px));
+        mask-image: linear-gradient(#000 40px, transparent 125px calc(100% - 125px), #000 calc(100% - 40px));
+      }
+    }
     @media (max-width: 720px) {
       #homepage { padding: calc(var(--nav-h) + 32px) 0 64px; }
       #homepage .section-inner { grid-template-columns: 1fr; gap: 36px; }
-      #portfolio, #experience { padding: 64px 0; }
+      /* Stacked: waves sit at the top, around the portrait, and end before the copy */
+      .hero-waves { --mask: linear-gradient(#000 240px, transparent 400px); }
+      .hero-media { order: 0; max-width: 270px; } /* photo stays on top when stacked */
+      #portfolio { padding: 64px 0; }
       .section-line { margin-bottom: 32px; }
     }
     @media (max-width: 560px) {
@@ -696,10 +732,10 @@
   <main>
   <!-- ── HERO ───────────────────────────────────────────────────── -->
   <section id="homepage" class="section dark anchor" aria-labelledby="hero-heading">
-    <div class="hero-grid" id="hero-grid" aria-hidden="true"></div>
+    <div class="hero-waves" id="hero-waves" aria-hidden="true"></div>
     <div class="section-inner">
-      <div class="hero-media">
-        <img src="assets/images/headshot-new.jpg" alt="Jacob Ziolkowski">
+      <div class="hero-media" id="hero-photo">
+        <img src="assets/images/headshot-portrait.webp" width="690" height="800" alt="Jacob Ziolkowski">
       </div>
       <div class="hero-copy">
         <p class="hero-eyebrow">Health IT, UX, and Applied IT Support</p>
@@ -869,6 +905,7 @@
 
   <!-- ── EXPERIENCE ─────────────────────────────────────────────── -->
   <section id="experience" class="section dark anchor" aria-labelledby="experience-heading">
+    <div class="experience-waves" id="experience-waves" aria-hidden="true"></div>
     <div class="section-inner">
       <h2 id="experience-heading" class="visually-hidden">Experience</h2>
       <div class="slider">
@@ -877,10 +914,10 @@
         </button>
         <div class="slides" aria-live="polite">
           <div class="slide active" role="group" aria-label="1 of 5">
-            <span class="slide-avatar" aria-hidden="true">HCA</span>
-            <p class="slide-text">Helped close 97 help desk tickets and deployed about 25 workstations and mobile devices during a 180-hour hospital IT internship, both well above target.</p>
+            <p class="slide-place">HCA Florida St. Petersburg Hospital</p>
+            <p class="slide-text">Helped close 97 help desk tickets and deployed about 25 workstations and mobile devices during a 180‑hour hospital IT internship, both well above target.</p>
             <p class="slide-name">Health Informatics Intern</p>
-            <p class="slide-org">HCA Florida St. Petersburg Hospital<br>May 2026 – July 2026</p>
+            <p class="slide-org">May 2026 – July 2026</p>
             <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about Health Informatics Intern">Read more</button>
             <div class="card-body" hidden>
               <div class="card-title">Health Informatics Intern</div>
@@ -895,10 +932,10 @@
             </div>
           </div>
           <div class="slide" role="group" aria-label="2 of 5">
-            <span class="slide-avatar" aria-hidden="true">ITS</span>
+            <p class="slide-place">Florida State University <br>Information Technology Services</p>
             <p class="slide-text">Kept public-facing university web content clear, consistent, and accessible, and turned stakeholder requests into structured CMS changes.</p>
             <p class="slide-name">Web Admin Assistant</p>
-            <p class="slide-org">Florida State University — Information Technology Services<br>September 2025 – April 2026</p>
+            <p class="slide-org">September 2025 – April 2026</p>
             <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about Web Admin Assistant">Read more</button>
             <div class="card-body" hidden>
               <div class="card-title">Web Admin Assistant</div>
@@ -912,10 +949,10 @@
             </div>
           </div>
           <div class="slide" role="group" aria-label="3 of 5">
-            <span class="slide-avatar" aria-hidden="true">CCI</span>
+            <p class="slide-place">Florida State University <br>College of Communication &amp; Information</p>
             <p class="slide-text">Resolved day-to-day technical issues for students, faculty, and staff across Windows and macOS devices.</p>
             <p class="slide-name">IT Helpdesk Technician</p>
-            <p class="slide-org">FSU College of Communication &amp; Information<br>May 2023 – September 2025</p>
+            <p class="slide-org">May 2023 – September 2025</p>
             <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about IT Helpdesk Technician">Read more</button>
             <div class="card-body" hidden>
               <div class="card-title">IT Helpdesk Technician</div>
@@ -929,15 +966,13 @@
             </div>
           </div>
           <div class="slide" role="group" aria-label="4 of 5">
-            <span class="slide-avatar" aria-hidden="true">FSU</span>
+            <p class="slide-place">Florida State University</p>
             <p class="slide-text">B.S. in Information, Communication, and Technology, with a Health Information Technology Certificate.</p>
             <p class="slide-name">Education</p>
-            <p class="slide-org">Florida State University</p>
           </div>
           <blockquote class="slide" role="group" aria-label="5 of 5">
-            <span class="slide-avatar" aria-hidden="true">“</span>
+            <p class="slide-place">Steve Jobs</p>
             <p class="slide-text">If today were the last day of my life, would I want to do what I am about to do today?</p>
-            <p class="slide-name">Steve Jobs</p>
             <p class="slide-org">Stanford commencement address, 2005</p>
           </blockquote>
         </div>
@@ -1017,17 +1052,38 @@
   <div id="card-backdrop"></div>
   <div id="card-expanded"></div>
 
-  <script src="assets/js/shape-grid.js"></script>
+  <script src="assets/js/ogl.min.js"></script>
+  <script src="assets/js/dither-veil.js"></script>
+  <script src="assets/js/dither.js"></script>
   <script>
-    if (window.ShapeGrid) {
-      ShapeGrid(document.getElementById('hero-grid'), {
-        shape: 'square',
-        direction: 'diagonal',
-        lineColor: '#242426',
-        hoverColor: '#2997ff',
-        fillOpacity: 0.15,
-        cellSize: 40,
-        speed: 0.5
+    try {
+      DitherVeil(document.getElementById('hero-photo'), {
+        src: 'assets/images/headshot-portrait.webp',
+        pattern: 'floyd',
+        pixelSize: 1,
+        inkColor: '#000000',
+        paperColor: '#f4f1ea',
+        brightness: 0.07, // above 0.075, stray dots appear in the black background
+        revealAll: true, // one hover clears the whole face, starting at the cursor
+        revealHold: 1    // seconds before the dots return after the cursor leaves
+      });
+    } catch (err) {
+      // No WebGL: the plain photo stays visible
+    }
+    if (window.Dither) {
+      ['hero-waves', 'experience-waves'].forEach(function (id) {
+        Dither(document.getElementById(id), {
+          waveColor: '#bcbcbc',
+          backgroundColor: '#000000',
+          ditherMode: 'bayer',
+          colorNum: 4,
+          pixelSize: 2,
+          waveSpeed: 0.05,
+          waveFrequency: 3,
+          waveAmplitude: 0.3,
+          mouseEffect: 'erase',
+          mouseRadius: 0.3
+        });
       });
     }
   </script>
