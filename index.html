@@ -35,7 +35,7 @@
       --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --text:    -apple-system, BlinkMacSystemFont, "SF Pro Text",    "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-      --nav-h: 44px;
+      --nav-h: 56px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -97,55 +97,42 @@
       background: rgba(0,0,0,0.8);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 0 22px;
     }
-    .nav-brand-group {
+    .nav-inner {
+      max-width: 980px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 0;
+      gap: 30px;
     }
     .nav-brand {
       font-family: var(--display);
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 600;
       letter-spacing: -0.2px;
       color: var(--white);
       text-decoration: none;
       white-space: nowrap;
-      opacity: 0.92;
-      transition: opacity 0.15s;
+      margin-right: auto;
     }
-    .nav-brand:hover { opacity: 1; }
     .nav-brand-short { display: none; }
-    .nav-social {
-      display: flex;
-      align-items: center;
-      color: rgba(255,255,255,0.5);
-      transition: color 0.15s;
-    }
-    .nav-social:hover { color: var(--white); }
     .nav-links {
       list-style: none;
       display: flex;
-      gap: 34px;
+      gap: 30px;
       white-space: nowrap;
-      justify-self: center;
     }
     .nav-links a {
-      font-family: var(--text);
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: -0.12px;
-      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+      letter-spacing: -0.224px;
+      color: rgba(255,255,255,0.72);
       text-decoration: none;
-      transition: color 0.15s, opacity 0.15s;
+      transition: color 0.15s;
     }
-    .nav-links a:hover { color: var(--white); }
-    .nav-links a.active { color: var(--white); }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .btn.nav-btn { font-size: 14px; letter-spacing: -0.224px; padding: 8px 16px; }
 
     /* ── Section base ────────────────────────────────────────────── */
     .anchor { scroll-margin-top: var(--nav-h); }
@@ -158,40 +145,21 @@
     .dark  { background: var(--black); color: var(--white); }
     .light { background: var(--gray-bg); color: var(--near-black); }
 
-    /* Centered section header — the Apple "headline + subhead" module */
-    .section-header {
+    .section-line {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 56px;
+      max-width: 30ch;
+      margin: 0 auto 48px;
+      text-wrap: balance;
     }
-    .s-eyebrow {
-      display: block;
-      font-family: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.224px;
-      margin-bottom: 10px;
-    }
-    .dark  .s-eyebrow { color: var(--gray-on-dark); }
-    .light .s-eyebrow { color: var(--gray-on-light); }
-    .s-heading { margin-bottom: 14px; }
-    .s-body { margin: 0 auto; max-width: 62ch; }
-    .dark  .s-body { color: var(--gray-on-dark); }
-    .light .s-body { color: var(--gray-on-light); }
-
-    /* ── Links & buttons ─────────────────────────────────────────── */
-    .link {
-      font-family: var(--text);
-      font-size: 17px;
-      letter-spacing: -0.374px;
-      text-decoration: none;
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
       white-space: nowrap;
     }
-    .link::after { content: "\00a0›"; }
-    .link:hover { text-decoration: underline; text-underline-offset: 2px; }
-    .dark  .link { color: var(--blue-dark); }
-    .light .link { color: var(--blue-link); }
 
+    /* ── Links & buttons ─────────────────────────────────────────── */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -211,152 +179,188 @@
     }
     .btn-blue { background: var(--blue); color: var(--white); }
     .btn-blue:hover { background: var(--blue-hover); }
-    .btn-dark { background: var(--near-black); color: var(--white); }
-    .btn-dark:hover { background: #2c2c2e; }
     .btn-outline-dark { color: var(--blue-dark); border-color: var(--blue-dark); }
     .btn-outline-dark:hover { background: var(--blue-dark); color: var(--black); }
-    .btn-sm { font-size: 14px; letter-spacing: -0.224px; padding: 9px 18px; }
 
-    /* ── Hero ────────────────────────────────────────────────────── */
+    /* ── Hero: image left, copy right ────────────────────────────── */
     #homepage {
-      padding: calc(var(--nav-h) + 88px) 0 72px;
+      position: relative;
+      padding: calc(var(--nav-h) + 72px) 0 96px;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .shape-grid-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      transform-origin: 0 0;
     }
     #homepage .section-inner {
-      display: flex;
-      flex-direction: column;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px;
       align-items: center;
-      text-align: center;
     }
-    .headshot-clip {
-      width: 132px;
-      height: 132px;
-      border-radius: 34px;
+    .hero-media {
+      aspect-ratio: 8 / 7;
+      border-radius: var(--radius-tile);
       overflow: hidden;
-      background: #1d1d1f;
-      margin-bottom: 34px;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+      background: var(--black);
+      box-shadow: 0 0 0 1px var(--hair-dark);
     }
-    .headshot-img {
+    .hero-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
       display: block;
-      transform: scale(1.1);
-      transform-origin: center center;
     }
     .hero-eyebrow {
-      font-family: var(--text);
       font-size: 14px;
       font-weight: 600;
       letter-spacing: -0.224px;
       color: var(--gray-on-dark);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .hero-headline {
-      color: var(--white);
-      margin-bottom: 18px;
-      max-width: 14ch;
-    }
-    .hero-sub {
-      color: var(--white);
-      max-width: 30ch;
-      margin-bottom: 24px;
-    }
-    .hero-body {
-      color: var(--gray-on-dark);
-      max-width: 58ch;
-      margin-bottom: 34px;
-    }
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px 28px;
-      align-items: center;
-      justify-content: center;
-    }
+    .hero-headline { font-size: clamp(44px, 6.4vw, 64px); margin-bottom: 22px; }
+    .hero-body { color: #a1a1a6; margin-bottom: 30px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* ── Jobs quote bar ─────────────────────────────────────────── */
-    .jobs-quote-bar {
-      background: var(--black);
-      padding: 24px 24px 96px;
-      display: flex;
-      justify-content: center;
+    /* ── Projects: six tiles ─────────────────────────────────────── */
+    #portfolio { padding: 88px 0 96px; }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
-    .jobs-quote {
-      margin: 0;
-      text-align: center;
-      max-width: 820px;
-    }
-    .jobs-quote p {
-      font-family: var(--display);
-      font-size: clamp(21px, 2.8vw, 30px);
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      color: rgba(255,255,255,0.86);
-      margin: 0 0 12px;
-      line-height: 1.25;
-    }
-    .jobs-quote cite {
-      font-family: var(--text);
-      font-size: 14px;
-      font-style: normal;
-      font-weight: 400;
-      letter-spacing: -0.224px;
-      color: var(--gray-on-dark);
-    }
-
-    /* ── Experience section ──────────────────────────────────────── */
-    #experience { padding: 110px 0; }
-
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .timeline-item {
+    .project-card {
       background: var(--white);
       border-radius: var(--radius-tile);
-      padding: 32px 36px;
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 12px 40px;
-    }
-    .tl-role {
-      font-family: var(--display);
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 1.16;
-      letter-spacing: 0.009em;
+      display: flex;
+      cursor: pointer;
       color: var(--near-black);
-      margin-bottom: 8px;
+      scroll-margin-top: calc(var(--nav-h) + 24px);
     }
-    .tl-company {
-      font-family: var(--text);
-      font-size: 17px;
-      letter-spacing: -0.374px;
-      color: var(--near-black);
-      margin-bottom: 4px;
-    }
-    .tl-dates {
-      font-family: var(--text);
-      font-size: 14px;
-      letter-spacing: -0.224px;
-      color: var(--gray-on-light);
-    }
-    .tl-bullets {
-      list-style: none;
-      padding: 0;
+    .project-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .project-card--source { visibility: hidden !important; }
+    .portfolio-grid .card-body {
+      padding: 26px 24px 24px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: flex-start;
+      flex: 1;
+      min-width: 0;
     }
+    .card-icon { color: var(--gray-on-light); margin-bottom: 22px; flex-shrink: 0; }
+    .card-title {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.19;
+      letter-spacing: 0.007em;
+      color: var(--near-black);
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+    .card-desc-short {
+      font-size: 14px;
+      line-height: 1.43;
+      letter-spacing: -0.224px;
+      color: var(--gray-on-light);
+      margin-bottom: 20px;
+    }
+    .card-cta {
+      font-size: 14px;
+      letter-spacing: -0.224px;
+      color: var(--blue-link);
+      margin-top: auto;
+    }
+    .card-cta::after, .slide-more::after { content: "\00a0›"; }
+    .project-card:hover .card-cta, .slide-more:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Elements that only live in the expanded view */
+    .card-desc, .card-media-row, .card-image, .card-placeholder,
+    .card-resource-link, .card-skills { display: none; }
+
+    /* ── Experience slider ───────────────────────────────────────── */
+    #experience { padding: 88px 0; }
+    .slider {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      gap: 24px;
+      align-items: center;
+    }
+    .slider-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--gray-on-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .slider-btn:hover { background: var(--fill-dark); color: var(--white); }
+    /* Slides share one grid cell so the section height never jumps */
+    .slides { display: grid; }
+    .slide {
+      grid-area: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+    }
+    .slide.active { visibility: visible; opacity: 1; transition: opacity 0.35s ease; }
+    .slide-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #2c2c2e;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+    .slide-text {
+      font-family: var(--display);
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 600;
+      line-height: 1.3;
+      max-width: 34em;
+      margin-bottom: 28px;
+      text-wrap: balance;
+    }
+    .slide-name { font-size: 17px; font-weight: 600; letter-spacing: -0.374px; margin-bottom: 4px; }
+    .slide-org { font-size: 14px; line-height: 1.5; letter-spacing: -0.224px; color: var(--gray-on-dark); }
+    .slide-more {
+      font: inherit;
+      font-size: 14px;
+      letter-spacing: -0.224px;
+      color: var(--blue-dark);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+    .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
     .tl-bullets li {
-      font-family: var(--text);
       font-size: 17px;
       line-height: 1.47;
       letter-spacing: -0.374px;
-      color: var(--near-black);
       padding-left: 18px;
       position: relative;
     }
@@ -370,285 +374,6 @@
       border-radius: 50%;
       background: var(--gray-on-light);
       opacity: 0.55;
-    }
-
-    /* Skills marquee */
-    .skills-block { margin-top: 72px; }
-    .skills-label {
-      font-family: var(--display);
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.14;
-      letter-spacing: 0.007em;
-      color: var(--near-black);
-      text-align: center;
-      margin-bottom: 8px;
-    }
-    .skills-hint {
-      font-family: var(--text);
-      font-size: 14px;
-      letter-spacing: -0.224px;
-      color: var(--gray-on-light);
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .skills-marquee {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-      mask-image:         linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    }
-    .skills-track {
-      display: flex;
-      gap: 10px;
-      width: max-content;
-    }
-    .skills-track--fwd  { animation: marquee-fwd 70s linear infinite; }
-    .skills-track--rev  { animation: marquee-rev 95s linear infinite; }
-    .skills-track--back { animation: marquee-fwd 100s linear infinite; }
-    .skills-marquee:hover .skills-track { animation-play-state: paused; }
-    @keyframes marquee-fwd {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-    @keyframes marquee-rev {
-      from { transform: translateX(-50%); }
-      to   { transform: translateX(0); }
-    }
-    .skill-tag {
-      font-family: var(--text);
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: -0.224px;
-      color: var(--near-black);
-      background: var(--white);
-      padding: 9px 16px;
-      border-radius: var(--radius-btn);
-      border: 1px solid transparent;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-    .skill-tag[data-project] { cursor: pointer; }
-    .skill-tag:hover {
-      background: var(--blue);
-      color: var(--white);
-    }
-
-    /* ── Portfolio section ───────────────────────────────────────── */
-    #portfolio { padding: 110px 0; }
-
-    .portfolio-filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: -16px;
-    }
-    .pf-btn {
-      font-family: var(--text);
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: -0.224px;
-      padding: 8px 18px;
-      border-radius: var(--radius-btn);
-      border: 1px solid transparent;
-      background: var(--fill-dark);
-      color: rgba(255,255,255,0.85);
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .pf-btn:hover { background: rgba(255,255,255,0.16); color: var(--white); }
-    .pf-btn.active { background: var(--white); color: var(--near-black); }
-
-    /* Scroll wrapper */
-    .portfolio-scroll {
-      overflow-x: auto;
-      overflow-y: hidden;
-      margin-top: 24px;
-      cursor: grab;
-      /* side padding = half container width minus half card width → centers first/last card */
-      padding: 24px calc(50% - 170px) 24px;
-      scrollbar-width: none;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-    }
-    .portfolio-scroll::-webkit-scrollbar { display: none; }
-
-    .portfolio-grid {
-      display: flex;
-      flex-direction: row;
-      gap: 20px;
-      width: max-content; /* keep trailing scroll padding so the last tile can center */
-    }
-    .portfolio-grid .project-card {
-      flex: 0 0 340px;
-      height: 460px;
-      scroll-snap-align: center;
-      transform-origin: center center;
-      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                  opacity  0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      will-change: transform, opacity;
-    }
-    .project-card[hidden] { display: none; }
-    .project-card {
-      position: relative;
-      background: var(--white);
-      border-radius: var(--radius-tile);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      color: var(--near-black);
-    }
-    .project-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
-    .project-card--source { visibility: hidden !important; }
-
-    /* Tile layout: text on top, image bleeding off the bottom (Apple homepage tile) */
-    .portfolio-grid .card-body {
-      padding: 30px 28px 0;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-    }
-    .card-title {
-      font-family: var(--display);
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 1.14;
-      letter-spacing: 0.007em;
-      color: var(--near-black);
-      margin-bottom: 8px;
-    }
-    .card-desc-short {
-      font-family: var(--text);
-      font-size: 14px;
-      line-height: 1.43;
-      letter-spacing: -0.224px;
-      color: var(--gray-on-light);
-      margin-bottom: 12px;
-    }
-    .card-cta {
-      font-family: var(--text);
-      font-size: 14px;
-      letter-spacing: -0.224px;
-      color: var(--blue-link);
-      margin-bottom: 22px;
-    }
-    .card-cta::after { content: "\00a0›"; }
-    .project-card:hover .card-cta { text-decoration: underline; text-underline-offset: 2px; }
-
-    .tile-media {
-      margin-top: auto;
-      height: 210px;
-      flex-shrink: 0;
-      border-radius: 12px 12px 0 0;
-      overflow: hidden;
-      background: var(--gray-bg);
-      position: relative;
-      margin-left: 24px;
-      margin-right: 24px;
-      box-shadow: 0 -1px 0 var(--hair-light);
-    }
-    .tile-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    .tile-media--doc {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 22px 24px 0;
-      background: linear-gradient(180deg, #e8e8ed 0%, #f5f5f7 100%);
-    }
-    .doc-mock {
-      width: 100%;
-      background: var(--white);
-      border-radius: 8px 8px 0 0;
-      padding: 18px 18px 0;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .doc-mock span {
-      display: block;
-      height: 8px;
-      border-radius: 4px;
-      background: #e8e8ed;
-    }
-    .doc-mock span:first-child { height: 14px; width: 55%; background: #d2d2d7; }
-    .doc-mock span:nth-child(2) { width: 88%; }
-    .doc-mock span:nth-child(3) { width: 76%; }
-    .doc-mock span:nth-child(4) { width: 92%; }
-    .doc-mock span:nth-child(5) { width: 64%; }
-    .doc-mock span:nth-child(6) { width: 80%; }
-    .doc-mock span:nth-child(7) { width: 70%; }
-    .doc-mock--tickets { gap: 12px; }
-    .doc-mock--tickets span {
-      width: 100% !important;
-      height: 22px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #d2d2d7 0, #d2d2d7 14px, transparent 14px, transparent 24px, #ececf0 24px, #ececf0 70%, transparent 70%);
-    }
-    .doc-mock--tickets span:first-child { height: 14px; width: 45% !important; background: #d2d2d7; border-radius: 4px; }
-
-    /* Elements that only live in the expanded view */
-    .card-desc, .card-media-row, .card-image, .card-placeholder,
-    .card-resource-link, .card-skills { display: none; }
-
-    /* Carousel controls */
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 8px;
-    }
-    .carousel-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: var(--fill-dark);
-      color: rgba(255,255,255,0.85);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.15s, opacity 0.15s;
-    }
-    .carousel-btn:hover { background: rgba(255,255,255,0.18); color: var(--white); }
-    .carousel-btn:active { transform: scale(0.92); }
-    .carousel-btn[disabled] { opacity: 0.3; cursor: default; }
-    .carousel-btn svg { display: block; }
-    .tracker-dots {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--fill-dark);
-      padding: 12px 18px;
-      border-radius: 30px;
-    }
-    .tracker-dot {
-      height: 8px;
-      width: 8px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.38);
-      transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.3s;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .tracker-dot.active {
-      width: 28px;
-      background: rgba(255,255,255,0.95);
     }
 
     @keyframes card-pulse {
@@ -698,7 +423,7 @@
                   box-shadow 0.48s cubic-bezier(0.4, 0, 0.2, 1);
     }
     #card-expanded.expanding { visibility: visible; pointer-events: auto; }
-    #card-expanded .tile-media { display: none; }
+    #card-expanded .card-icon { display: none; }
     #card-expanded .card-body {
       flex: 1;
       overflow-y: auto;
@@ -855,236 +580,96 @@
     .card-expanded-close:active { transform: scale(0.94); }
     .card-expanded-close svg { display: block; }
 
-    /* ── Resume section ──────────────────────────────────────────── */
-    #resume { padding: 110px 0; }
-    #resume .section-inner { max-width: 900px; }
-    .resume-layout {
+    /* ── Footer: skills, contact ─────────────────────────────────── */
+    footer { padding: 72px 0 32px; }
+    .footer-top {
       display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: 64px;
-      align-items: center;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.9fr);
+      gap: 40px 28px;
     }
-    .resume-doc {
-      position: relative;
-      aspect-ratio: 8.5/11;
-      border-radius: 6px;
-      background: var(--white);
-      padding: 34px 32px;
-      box-shadow: 0 30px 70px rgba(0,0,0,0.14), 0 6px 18px rgba(0,0,0,0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow: hidden;
-      max-width: 380px;
-      width: 100%;
-      justify-self: center;
+    .footer-col h2, .footer-col h3 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.224px;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a, .footer-contact p {
+      font-size: 14px;
+      line-height: 1.4;
+      letter-spacing: -0.224px;
+      color: var(--gray-on-light);
       text-decoration: none;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .resume-doc:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 40px 80px rgba(0,0,0,0.18), 0 8px 22px rgba(0,0,0,0.08);
-    }
-    .resume-doc-name {
-      font-family: var(--display);
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.2px;
+    .footer-col a:hover { color: var(--blue-link); text-decoration: underline; text-underline-offset: 2px; }
+    .contact-form { display: flex; gap: 8px; margin: 14px 0; }
+    .contact-form input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: 16px;
       color: var(--near-black);
-      margin-bottom: 2px;
+      background: var(--white);
+      border: 1px solid #86868b;
+      border-radius: 10px;
+      padding: 10px 14px;
     }
-    .resume-doc-sub {
-      font-family: var(--text);
-      font-size: 11px;
-      letter-spacing: -0.1px;
-      color: var(--gray-on-light);
-      margin-bottom: 14px;
-    }
-    .resume-doc-section {
-      font-family: var(--text);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--gray-on-light);
-      margin-top: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--hair-light);
-    }
-    .resume-doc-line {
-      height: 7px;
-      border-radius: 4px;
-      background: #e8e8ed;
-    }
-    .resume-doc-line.w1 { width: 92%; }
-    .resume-doc-line.w2 { width: 78%; }
-    .resume-doc-line.w3 { width: 86%; }
-    .resume-doc-line.w4 { width: 64%; }
-    .resume-doc::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 90px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 80%);
-      pointer-events: none;
-    }
-
-    .resume-info { display: flex; flex-direction: column; gap: 28px; }
-    .resume-info h3 {
-      font-family: var(--display);
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.14;
-      letter-spacing: 0.007em;
-      color: var(--near-black);
-      margin-bottom: 8px;
-    }
-    .resume-info p {
-      font-family: var(--text);
-      font-size: 17px;
-      line-height: 1.47;
-      letter-spacing: -0.374px;
-      color: var(--gray-on-light);
-    }
-    .resume-meta {
-      list-style: none;
+    .contact-form input::placeholder { color: var(--gray-on-light); }
+    .contact-form .btn { font-size: 14px; padding: 12px 18px; white-space: nowrap; }
+    .footer-contact .footer-note { font-size: 12px; letter-spacing: -0.12px; margin-bottom: 14px; }
+    .footer-bottom {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 32px;
+      margin-top: 48px;
+      padding-top: 24px;
       border-top: 1px solid var(--hair-light);
     }
-    .resume-meta li {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--text);
-      font-size: 14px;
-      letter-spacing: -0.224px;
-      color: var(--near-black);
-      padding: 12px 0;
-      border-bottom: 1px solid var(--hair-light);
-    }
-    .resume-meta svg { flex-shrink: 0; color: var(--gray-on-light); }
-    .resume-cta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px 28px;
-    }
-
-    /* ── Contact ─────────────────────────────────────────────────── */
-    #contact { padding: 110px 0; }
-    .contact-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-      gap: 80px;
-      align-items: start;
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    .contact-direct-label {
-      display: block;
-      font-family: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.224px;
-      color: var(--gray-on-dark);
-      margin-bottom: 8px;
-    }
-    .contact-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-    }
-    .contact-links li { border-top: 1px solid var(--hair-dark); }
-    .contact-links li:last-child { border-bottom: 1px solid var(--hair-dark); }
-    .contact-links a {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-family: var(--text);
-      font-size: 17px;
-      letter-spacing: -0.374px;
-      color: var(--white);
-      text-decoration: none;
-      padding: 16px 0;
-      transition: color 0.15s;
-    }
-    .contact-links a:hover { color: var(--blue-dark); }
-    .contact-links svg { flex-shrink: 0; color: var(--gray-on-dark); transition: color 0.15s; }
-    .contact-links a:hover svg { color: var(--blue-dark); }
-    .contact-note {
-      font-family: var(--text);
-      font-size: 17px;
-      line-height: 1.47;
-      letter-spacing: -0.374px;
-      color: var(--gray-on-dark);
-      padding-top: 30px;
-    }
-    .contact-note .link { display: inline-block; margin-top: 14px; }
-
-    /* ── Footer ──────────────────────────────────────────────────── */
-    footer {
-      background: var(--black);
-      padding: 0 24px 40px;
-    }
-    .footer-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      border-top: 1px solid var(--hair-dark);
-      padding-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px 24px;
-    }
-    footer p, footer a {
-      font-family: var(--text);
+    .footer-bottom p, .footer-bottom a {
       font-size: 12px;
       letter-spacing: -0.12px;
-      color: var(--gray-on-dark);
+      color: var(--gray-on-light);
       text-decoration: none;
     }
-    footer a:hover { color: var(--white); }
-    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-bottom a:hover { text-decoration: underline; }
 
     /* ── Responsive ──────────────────────────────────────────────── */
-    @media (max-width: 768px) {
-      .timeline-item { grid-template-columns: 1fr; padding: 26px 24px; gap: 14px; }
-      .resume-layout { grid-template-columns: 1fr; gap: 44px; }
-      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
-      .contact-note { padding-top: 0; }
-      .section-header { margin-bottom: 40px; }
+    @media (max-width: 860px) {
+      .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer-contact { grid-column: 1 / -1; order: -1; max-width: 480px; }
     }
-    @media (max-width: 520px) {
-      .nav { padding: 0 16px; grid-template-columns: auto 1fr; }
-      .nav-social { display: none; }
+    @media (max-width: 720px) {
+      #homepage { padding: calc(var(--nav-h) + 32px) 0 64px; }
+      #homepage .section-inner { grid-template-columns: 1fr; gap: 36px; }
+      #portfolio, #experience { padding: 64px 0; }
+      .section-line { margin-bottom: 32px; }
+    }
+    @media (max-width: 560px) {
+      .nav-inner { padding: 0 16px; gap: 14px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 12px; letter-spacing: -0.12px; }
+      .btn.nav-btn { font-size: 12px; padding: 7px 12px; }
       .nav-brand-full { display: none; }
       .nav-brand-short { display: inline; }
-      .nav-links { gap: 14px; justify-self: end; }
-      .portfolio-scroll { padding-left: calc(50% - 140px); padding-right: calc(50% - 140px); }
-      .portfolio-grid .project-card { flex: 0 0 280px; height: 420px; }
-      .tile-media { height: 180px; margin-left: 20px; margin-right: 20px; }
-      #homepage { padding: calc(var(--nav-h) + 64px) 0 56px; }
-      #experience, #portfolio, #resume, #contact { padding: 84px 0; }
-      .jobs-quote-bar { padding-bottom: 72px; }
-      .skills-block { margin-top: 56px; }
+      .portfolio-grid { grid-template-columns: 1fr; gap: 14px; }
+      #experience .section-inner { padding: 0 8px; }
+      .slider { gap: 4px; }
+      .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #card-expanded .card-body { padding: 36px 24px 32px; }
       #card-expanded .card-title { font-size: 26px; }
       #card-expanded .card-desc-short { font-size: 17px; }
     }
-    @media (max-width: 360px) {
-      .nav-links { gap: 10px; }
-      .nav-links a { font-size: 11px; }
+    @media (max-width: 350px) {
+      .nav-links li:first-child { display: none; }
     }
 
     /* ── Reduced motion ──────────────────────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .skills-track--fwd, .skills-track--rev, .skills-track--back { animation: none; }
-      .skills-marquee { -webkit-mask-image: none; mask-image: none; }
-      .skills-track { flex-wrap: wrap; width: auto; justify-content: center; }
-      .skills-track [aria-hidden="true"] { display: none; }
-      .portfolio-grid .project-card,
+      .slide.active,
       #card-expanded,
       #card-expanded.expanding .card-body { transition: none; animation: none; }
       #card-expanded .card-body { opacity: 1; transform: none; }
@@ -1096,182 +681,52 @@
 
   <!-- ── NAVIGATION ─────────────────────────────────────────────── -->
   <nav class="nav" aria-label="Site navigation">
-    <div class="nav-brand-group">
+    <div class="nav-inner">
       <a href="#homepage" class="nav-brand" aria-label="Jacob Ziolkowski"><span class="nav-brand-full">Jacob Ziolkowski</span><span class="nav-brand-short" aria-hidden="true">JZ</span></a>
-      <a href="https://www.linkedin.com/in/jacob-ziolkowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="nav-social">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-      </a>
-      <a href="https://github.com/jacobziolkowski" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="nav-social">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#homepage"   data-target="homepage" class="active">Home</a></li>
+        <li><a href="#portfolio"  data-target="portfolio">Projects</a></li>
+        <li><a href="#experience" data-target="experience">Experience</a></li>
+        <li><a href="#contact"    data-target="contact">Contact</a></li>
+      </ul>
+      <a href="assets/JacobZiolkowski_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-blue nav-btn">Resume</a>
     </div>
-    <ul class="nav-links" role="list">
-      <li><a href="#homepage"   data-target="homepage"   class="active">Home</a></li>
-      <li><a href="#experience" data-target="experience">Experience</a></li>
-      <li><a href="#portfolio"  data-target="portfolio">Portfolio</a></li>
-      <li><a href="#resume"     data-target="resume">Resume</a></li>
-      <li><a href="#contact"    data-target="contact">Contact</a></li>
-    </ul>
-    <div aria-hidden="true"></div>
   </nav>
 
+  <main>
   <!-- ── HERO ───────────────────────────────────────────────────── -->
   <section id="homepage" class="section dark anchor" aria-labelledby="hero-heading">
+    <div class="hero-grid" id="hero-grid" aria-hidden="true"></div>
     <div class="section-inner">
-      <div class="headshot-clip">
-        <img src="assets/images/headshot-new.jpg" alt="Jacob Ziolkowski" class="headshot-img" />
+      <div class="hero-media">
+        <img src="assets/images/headshot-new.jpg" alt="Jacob Ziolkowski">
       </div>
-      <p class="hero-eyebrow">Health IT, UX, and Applied IT Support</p>
-      <h1 id="hero-heading" class="hero-headline t-hero">Jacob Ziolkowski</h1>
-      <p class="hero-sub t-subhead">FSU ICT graduate building practical, patient-centered health technology.</p>
-      <p class="hero-body t-body">
-        I’m an Information, Communication, and Technology graduate of Florida State University focused on health IT, digital health experiences, and usable technology. My background includes hands-on IT support, web administration, and interface design — and I’m now building projects that connect technical systems with real user needs.
-      </p>
-      <div class="hero-ctas">
-        <a href="#experience" class="btn btn-blue">View Experience</a>
-        <a href="#portfolio"  class="link">See projects</a>
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Health IT, UX, and Applied IT Support</p>
+        <h1 id="hero-heading" class="hero-headline t-hero">Jacob Ziolkowski</h1>
+        <p class="hero-body t-body">
+          I’m an Information, Communication, and Technology graduate of Florida State University focused on health IT, digital health experiences, and usable technology. My background includes hands-on IT support, web administration, and interface design — and I’m now building projects that connect technical systems with real user needs.
+        </p>
+        <div class="hero-ctas">
+          <a href="#portfolio" class="btn btn-blue">View projects</a>
+          <a href="#contact" class="btn btn-outline-dark">Get in touch</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ── JOBS QUOTE ──────────────────────────────────────────────── -->
-  <div class="jobs-quote-bar">
-    <blockquote class="jobs-quote">
-      <p>&ldquo;If today were the last day of my life, would I want to do what I am about to do today?&rdquo;</p>
-      <cite>Steve Jobs</cite>
-    </blockquote>
-  </div>
-
-  <!-- ── EXPERIENCE ─────────────────────────────────────────────── -->
-  <section id="experience" class="section light anchor" aria-labelledby="experience-heading">
+  <!-- ── PROJECTS ───────────────────────────────────────────────── -->
+  <section id="portfolio" class="section light anchor" aria-labelledby="portfolio-heading">
     <div class="section-inner">
-
-      <div class="section-header">
-        <span class="s-eyebrow">Professional Background</span>
-        <h2 id="experience-heading" class="s-heading t-headline">Experience</h2>
-        <p class="s-body t-subhead">
-          My experience combines front-line technical support, web administration, and academic work in health informatics. Together, those experiences have shaped how I think about usability, systems, and the people who depend on technology when it needs to work.
-        </p>
-      </div>
-
-      <div class="timeline">
-
-        <div class="timeline-item">
-          <div class="tl-meta">
-            <div class="tl-role">Health Informatics Intern</div>
-            <div class="tl-company">HCA Florida St. Petersburg Hospital</div>
-            <div class="tl-dates">May 2026 – July 2026</div>
-          </div>
-          <ul class="tl-bullets">
-            <li>Helped close 97 help desk tickets (target: 40–60) during a 180-hour hospital IT internship in a non-PHI environment.</li>
-            <li>Imaged, configured, and deployed ~25 workstations and mobile devices (target: 10–15) for clinical and administrative staff.</li>
-            <li>Shadowed the Director of Clinical Informatics on MEDITECH Expanse workflows and how they affect frontline care.</li>
-            <li>Supported emergency department modernization (moves, adds, changes) and assisted with a Nutanix installation.</li>
-            <li>Rated “exceeds expectations” in every category; recognized by the Directors of Clinical Informatics, Respiratory Therapy, and Inpatient Services.</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-meta">
-            <div class="tl-role">Web Admin Assistant</div>
-            <div class="tl-company">Florida State University — Information Technology Services</div>
-            <div class="tl-dates">September 2025 – April 2026</div>
-          </div>
-          <ul class="tl-bullets">
-            <li>Updated and maintained public-facing university web content for clarity, consistency, and accessibility.</li>
-            <li>Turned stakeholder requests into structured CMS changes while keeping branding and page usability intact.</li>
-            <li>Fixed formatting issues, broken links, and content inconsistencies in live production pages.</li>
-            <li>Helped standardize repeatable content update workflows to improve speed and consistency across requests.</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-meta">
-            <div class="tl-role">IT Helpdesk Technician</div>
-            <div class="tl-company">FSU College of Communication &amp; Information</div>
-            <div class="tl-dates">May 2023 – September 2025</div>
-          </div>
-          <ul class="tl-bullets">
-            <li>Resolved day-to-day technical issues for students, faculty, and staff across Windows and macOS devices.</li>
-            <li>Supported account access, software installs, device setup, and basic troubleshooting in a fast-paced support environment.</li>
-            <li>Worked through unclear technical problems methodically to restore functionality and reduce downtime.</li>
-            <li>Documented recurring issues and solutions to make future support faster and more consistent.</li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="skills-block">
-        <h3 class="skills-label">Skills</h3>
-        <p class="skills-hint">Select a skill to see where I’ve applied it.</p>
-        <div class="skills-marquee" aria-label="Skills">
-          <!-- Row 1: Health IT and UX -->
-          <div class="skills-track skills-track--fwd">
-            <span class="skill-tag" data-project="card-hit-prototype">Health Informatics</span>
-            <span class="skill-tag" data-project="card-hit-prototype">Patient-Centered Design</span>
-            <span class="skill-tag" data-project="card-hit-prototype">Digital Health UX</span>
-            <span class="skill-tag" data-project="card-hit-prototype">Health Data Workflows</span>
-            <span class="skill-tag" data-project="card-hit-prototype">Health Data Privacy</span>
-            <span class="skill-tag" data-project="card-hit-prototype">Figma</span>
-            <span class="skill-tag" data-project="card-hit-prototype">Wireframing</span>
-            <span class="skill-tag" data-project="card-hit-prototype">Interface Design</span>
-            <span class="skill-tag" data-project="card-hit-prototype">User-Centered Design</span>
-          </div>
-          <!-- Row 2: Web and technical -->
-          <div class="skills-track skills-track--rev">
-            <span class="skill-tag" data-project="card-fsu-web,card-resume,card-calisthenics-kit">HTML</span>
-            <span class="skill-tag" data-project="card-fsu-web,card-resume,card-calisthenics-kit">CSS</span>
-            <span class="skill-tag" data-project="card-calisthenics-kit,card-resume">JavaScript</span>
-            <span class="skill-tag" data-project="card-fsu-web">CMS Content Updates</span>
-            <span class="skill-tag" data-project="card-fsu-web">Accessibility Fundamentals</span>
-            <span class="skill-tag" data-project="card-fsu-web,card-fsu-helpdesk,card-info-arch">Technical Documentation</span>
-            <span class="skill-tag" data-project="card-fsu-helpdesk">Troubleshooting</span>
-            <span class="skill-tag" data-project="card-fsu-helpdesk">Windows &amp; macOS Support</span>
-            <span class="skill-tag" data-project="card-fsu-helpdesk">Knowledge Base Writing</span>
-          </div>
-          <!-- Row 3: Professional and systems -->
-          <div class="skills-track skills-track--back">
-            <span class="skill-tag" data-project="card-fsu-web,card-fsu-helpdesk">Cross-Functional Communication</span>
-            <span class="skill-tag" data-project="card-fsu-helpdesk">Structured Problem Solving</span>
-            <span class="skill-tag" data-project="card-info-arch,card-resume">Information Architecture</span>
-            <span class="skill-tag" data-project="card-fsu-web,card-info-arch">Content Organization</span>
-            <span class="skill-tag" data-project="card-fsu-web,card-fsu-helpdesk">Production Support</span>
-            <span class="skill-tag" data-project="card-fsu-web">Stakeholder Communication</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── PORTFOLIO ──────────────────────────────────────────────── -->
-  <section id="portfolio" class="section dark anchor" aria-labelledby="portfolio-heading">
-    <div class="section-inner">
-
-      <div class="section-header">
-        <span class="s-eyebrow">Selected Work</span>
-        <h2 id="portfolio-heading" class="s-heading t-headline">Portfolio</h2>
-        <p class="s-body t-subhead">
-          A selection of projects across health-focused product concepts, interface design, technical communication, and web development. Each project reflects how I approach usability, structure, and real-world problem solving.
-        </p>
-      </div>
-
-      <div class="portfolio-filters" role="group" aria-label="Filter projects">
-        <button class="pf-btn active" data-filter="all">All</button>
-        <button class="pf-btn" data-filter="health-it">Health IT</button>
-        <button class="pf-btn" data-filter="design">Design &amp; UX</button>
-        <button class="pf-btn" data-filter="web-it">Web &amp; IT</button>
-      </div>
-
-      <div class="portfolio-scroll">
+      <h2 id="portfolio-heading" class="section-line t-subhead">Projects across health IT, interface design, and web development.</h2>
       <div class="portfolio-grid">
 
-        <!-- HIT Prototype / SkinSync -->
-        <article class="project-card" id="card-hit-prototype" data-category="health-it">
+        <article class="project-card" id="card-hit-prototype">
           <div class="card-body">
+            <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
             <div class="card-title">Health IT Solution Prototype — SkinSync</div>
             <p class="card-desc-short">A student-designed mobile health concept (SkinSync) exploring how remote care tools, structured data, and patient usability could work together to help people manage chronic skin conditions.</p>
-            <span class="card-cta">Learn more</span>
+            <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <p class="card-desc">SkinSync is a health IT concept I designed to improve remote care experiences for people managing chronic skin conditions through better data collection, clearer check-ins, and more approachable clinician-facing information. I built the wireframes and interface direction in Figma using a minimalist, mobile-first structure, with a focus on reducing friction so daily tracking feels simple and calm rather than overwhelming. The focus was not on shipping a production medical product, but on designing a more thoughtful system — one that considered patient input, structured health data, and the challenge of making remote interactions more useful. It helped me practice health informatics thinking, systems design, and translating healthcare problems into product concepts.</p>
               <img class="card-image" src="assets/images/EczemaWise.png" alt="Health IT Solution Prototype — SkinSync" loading="lazy">
@@ -1287,16 +742,15 @@
               <li>Workflow planning</li>
               <li>Technical communication</li>
             </ul>
-            <div class="tile-media"><img src="assets/images/EczemaWise.png" alt="" loading="lazy"></div>
           </div>
         </article>
 
-        <!-- FSU Web -->
-        <article class="project-card" id="card-fsu-web" data-category="web-it">
+        <article class="project-card" id="card-fsu-web">
           <div class="card-body">
+            <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <div class="card-title">FSU ITS Web Content Management</div>
             <p class="card-desc-short">Production web support work focused on clean content updates, consistency, and practical usability across university pages.</p>
-            <span class="card-cta">Learn more</span>
+            <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <div class="card-desc-col">
                 <p class="card-desc">In this role, I worked on public-facing web content within Florida State University’s IT environment. The work involved keeping pages accurate, organized, and aligned with university standards while responding to real stakeholder requests. It strengthened my understanding of web operations, content structure, and the importance of clarity when users just need information to work.</p>
@@ -1314,16 +768,15 @@
               <li>Stakeholder communication</li>
               <li>Production environment support</li>
             </ul>
-            <div class="tile-media"><img src="assets/images/Screenshot%202026-04-21%20at%202.57.48%20PM.png" alt="" loading="lazy"></div>
           </div>
         </article>
 
-        <!-- FSU Helpdesk -->
-        <article class="project-card" id="card-fsu-helpdesk" data-category="web-it">
+        <article class="project-card" id="card-fsu-helpdesk">
           <div class="card-body">
+            <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
             <div class="card-title">FSU CCI IT Helpdesk Support</div>
             <p class="card-desc-short">Hands-on IT support experience troubleshooting devices, restoring access, and helping users solve practical technical problems.</p>
-            <span class="card-cta">Learn more</span>
+            <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <p class="card-desc">This experience gave me daily exposure to real technical issues affecting students, faculty, and staff. I supported common endpoint, account, and software problems across Windows and macOS systems while learning how to troubleshoot under pressure and communicate clearly with non-technical users. It built the practical support mindset that now shapes how I think about reliability and usability in every project.</p>
               <div class="card-placeholder" aria-hidden="true">
@@ -1338,18 +791,15 @@
               <li>Customer communication</li>
               <li>Documentation</li>
             </ul>
-            <div class="tile-media tile-media--doc" aria-hidden="true">
-              <div class="doc-mock doc-mock--tickets"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            </div>
           </div>
         </article>
 
-        <!-- Resume Site -->
-        <article class="project-card" id="card-resume" data-category="design">
+        <article class="project-card" id="card-resume">
           <div class="card-body">
+            <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
             <div class="card-title">Interactive Resume Website</div>
             <p class="card-desc-short">A personal portfolio site designed and built to present my experience, projects, and direction in a cleaner, more intentional way than a static resume alone.</p>
-            <span class="card-cta">Learn more</span>
+            <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <p class="card-desc">I designed and built this site as a more complete representation of my work, interests, and technical direction. The project involved structuring content, shaping the visual system, and building the front end in HTML, CSS, and JavaScript. The challenge was balancing presentation with credibility: making the site feel polished while still keeping the content grounded, readable, and useful to someone reviewing me quickly.</p>
               <div class="card-placeholder" aria-hidden="true">
@@ -1364,18 +814,15 @@
               <li>Front-end design</li>
               <li>Project ownership</li>
             </ul>
-            <div class="tile-media tile-media--doc" aria-hidden="true">
-              <div class="doc-mock"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            </div>
           </div>
         </article>
 
-        <!-- Calisthenics Kit -->
-        <article class="project-card" id="card-calisthenics-kit" data-category="web-it">
+        <article class="project-card" id="card-calisthenics-kit">
           <div class="card-body">
+            <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
             <div class="card-title">Calisthenics Kit</div>
             <p class="card-desc-short">A hand-built weekly bodyweight training site with expandable day-by-day sessions, a stretching guide, and a program built around consistency over volume.</p>
-            <span class="card-cta">Learn more</span>
+            <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <div class="card-desc-col">
                 <p class="card-desc">Calisthenics Kit is a small static site I designed and built to turn a weekly bodyweight program into something easy to follow on any device. Each training day expands into warm-up, main work, and finisher blocks with sets, reps, and short coaching cues, alongside a stretching page and a list of non-negotiable habits, with a progress tracker planned next. I wrote it in plain HTML, CSS, and JavaScript with a dark, high-contrast visual system and deployed it on Netlify. The goal was an interface that stays fast, readable mid-workout, and honest about what actually matters: showing up every week.</p>
@@ -1393,16 +840,15 @@
               <li>Responsive layout</li>
               <li>Static site deployment (Netlify)</li>
             </ul>
-            <div class="tile-media"><img src="assets/images/calisthenics-kit.png" alt="" loading="lazy"></div>
           </div>
         </article>
 
-        <!-- Info Arch -->
-        <article class="project-card" id="card-info-arch" data-category="design">
+        <article class="project-card" id="card-info-arch">
           <div class="card-body">
+            <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg>
             <div class="card-title">Information Architecture &amp; Documentation Project</div>
             <p class="card-desc-short">A documentation-focused project centered on organizing information clearly for both technical and non-technical audiences.</p>
-            <span class="card-cta">Learn more</span>
+            <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <p class="card-desc">This project focused on how information should be structured so people can actually use it. I worked on organizing content, clarifying procedures, and improving how information is presented for different audiences. It reinforced one of the main things I care about in technology: systems fail people quickly when information is confusing, even if the underlying tool is technically sound.</p>
               <img class="card-image" src="assets/images/InfoArch%20-%20MidtownHighSeal.png" alt="Information Architecture &amp; Documentation Project" loading="lazy">
@@ -1414,157 +860,177 @@
               <li>Audience awareness</li>
               <li>Structured communication</li>
             </ul>
-            <div class="tile-media"><img src="assets/images/InfoArch%20-%20MidtownHighSeal.png" alt="" loading="lazy"></div>
           </div>
         </article>
 
       </div>
-      </div><!-- /.portfolio-scroll -->
-
-      <!-- Carousel controls -->
-      <div class="carousel-controls" aria-label="Carousel controls">
-        <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous project">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="tracker-dots" role="presentation"></div>
-        <button type="button" class="carousel-btn" data-dir="1" aria-label="Next project">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-
-    </div><!-- /.section-inner -->
-  </section>
-
-  <!-- ── RESUME ─────────────────────────────────────────────────── -->
-  <section id="resume" class="section light anchor" aria-labelledby="resume-heading">
-    <div class="section-inner">
-
-      <div class="section-header">
-        <span class="s-eyebrow">Credentials</span>
-        <h2 id="resume-heading" class="s-heading t-headline">Resume</h2>
-        <p class="s-body t-subhead">
-          A concise view of my education, technical experience, and project work across IT support, web administration, and health-focused design.
-        </p>
-      </div>
-
-      <div class="resume-layout">
-
-        <!-- Resume preview -->
-        <a class="resume-doc" href="assets/JacobZiolkowski_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open resume PDF">
-          <div class="resume-doc-name">Jacob Ziolkowski</div>
-          <div class="resume-doc-sub">Health IT and Informatics · Florida State University</div>
-          <div class="resume-doc-section">Education</div>
-          <div class="resume-doc-line w1"></div>
-          <div class="resume-doc-line w2"></div>
-          <div class="resume-doc-section">Experience</div>
-          <div class="resume-doc-line w3"></div>
-          <div class="resume-doc-line w1"></div>
-          <div class="resume-doc-line w4"></div>
-          <div class="resume-doc-section">Projects</div>
-          <div class="resume-doc-line w2"></div>
-          <div class="resume-doc-line w3"></div>
-          <div class="resume-doc-line w4"></div>
-        </a>
-
-        <!-- Info + download -->
-        <div class="resume-info">
-          <div>
-            <h3>View my full resume</h3>
-            <p>Coursework, hands-on IT experience, web support work, and selected projects — all in one place.</p>
-          </div>
-          <ul class="resume-meta">
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              PDF — viewable &amp; downloadable
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Updated November 2026
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              Florida State University — B.S. in ICT | Health Information Technology Certificate
-            </li>
-          </ul>
-          <div class="resume-cta">
-            <a href="assets/JacobZiolkowski_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-blue">Open Resume</a>
-            <a href="assets/JacobZiolkowski_Resume.pdf" download class="link">Download PDF</a>
-          </div>
-        </div>
-
-      </div>
     </div>
   </section>
 
-  <!-- ── CONTACT ────────────────────────────────────────────────── -->
-  <section id="contact" class="section dark anchor" aria-labelledby="contact-heading">
+  <!-- ── EXPERIENCE ─────────────────────────────────────────────── -->
+  <section id="experience" class="section dark anchor" aria-labelledby="experience-heading">
     <div class="section-inner">
-
-      <div class="section-header">
-        <span class="s-eyebrow">Get in Touch</span>
-        <h2 id="contact-heading" class="s-heading t-headline">Contact</h2>
-        <p class="s-body t-subhead">
-          I’m especially interested in health IT, digital health tools, practical UX, and technology that improves real user experiences. Feel free to reach out if you’d like to connect.
-        </p>
-      </div>
-
-      <div class="contact-layout">
-
-        <div>
-          <span class="contact-direct-label">Direct contact</span>
-          <ul class="contact-links">
-            <li>
-              <a href="mailto:j.ziolkowski.co@gmail.com" aria-label="Email">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                j.ziolkowski.co@gmail.com
-              </a>
-            </li>
-            <li>
-              <a href="tel:+18603957208" aria-label="Phone">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 17z"/></svg>
-                +1 (860) 395-7208
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/jacob-ziolkowski/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                linkedin.com/in/jacob-ziolkowski
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/jacobziolkowski" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                github.com/jacobziolkowski
-              </a>
-            </li>
+      <h2 id="experience-heading" class="visually-hidden">Experience</h2>
+      <div class="slider">
+        <button type="button" class="slider-btn" data-dir="-1" aria-label="Previous">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="slides" aria-live="polite">
+          <div class="slide active" role="group" aria-label="1 of 5">
+            <span class="slide-avatar" aria-hidden="true">HCA</span>
+            <p class="slide-text">Helped close 97 help desk tickets and deployed about 25 workstations and mobile devices during a 180-hour hospital IT internship, both well above target.</p>
+            <p class="slide-name">Health Informatics Intern</p>
+            <p class="slide-org">HCA Florida St. Petersburg Hospital<br>May 2026 – July 2026</p>
+            <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about Health Informatics Intern">Read more</button>
+            <div class="card-body" hidden>
+              <div class="card-title">Health Informatics Intern</div>
+              <p class="card-desc-short">HCA Florida St. Petersburg Hospital<br>May 2026 – July 2026</p>
+              <ul class="tl-bullets">
+            <li>Helped close 97 help desk tickets (target: 40–60) during a 180-hour hospital IT internship in a non-PHI environment.</li>
+            <li>Imaged, configured, and deployed ~25 workstations and mobile devices (target: 10–15) for clinical and administrative staff.</li>
+            <li>Shadowed the Director of Clinical Informatics on MEDITECH Expanse workflows and how they affect frontline care.</li>
+            <li>Supported emergency department modernization (moves, adds, changes) and assisted with a Nutanix installation.</li>
+            <li>Rated “exceeds expectations” in every category; recognized by the Directors of Clinical Informatics, Respiratory Therapy, and Inpatient Services.</li>
           </ul>
+            </div>
+          </div>
+          <div class="slide" role="group" aria-label="2 of 5">
+            <span class="slide-avatar" aria-hidden="true">ITS</span>
+            <p class="slide-text">Kept public-facing university web content clear, consistent, and accessible, and turned stakeholder requests into structured CMS changes.</p>
+            <p class="slide-name">Web Admin Assistant</p>
+            <p class="slide-org">Florida State University — Information Technology Services<br>September 2025 – April 2026</p>
+            <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about Web Admin Assistant">Read more</button>
+            <div class="card-body" hidden>
+              <div class="card-title">Web Admin Assistant</div>
+              <p class="card-desc-short">Florida State University — Information Technology Services<br>September 2025 – April 2026</p>
+              <ul class="tl-bullets">
+            <li>Updated and maintained public-facing university web content for clarity, consistency, and accessibility.</li>
+            <li>Turned stakeholder requests into structured CMS changes while keeping branding and page usability intact.</li>
+            <li>Fixed formatting issues, broken links, and content inconsistencies in live production pages.</li>
+            <li>Helped standardize repeatable content update workflows to improve speed and consistency across requests.</li>
+          </ul>
+            </div>
+          </div>
+          <div class="slide" role="group" aria-label="3 of 5">
+            <span class="slide-avatar" aria-hidden="true">CCI</span>
+            <p class="slide-text">Resolved day-to-day technical issues for students, faculty, and staff across Windows and macOS devices.</p>
+            <p class="slide-name">IT Helpdesk Technician</p>
+            <p class="slide-org">FSU College of Communication &amp; Information<br>May 2023 – September 2025</p>
+            <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about IT Helpdesk Technician">Read more</button>
+            <div class="card-body" hidden>
+              <div class="card-title">IT Helpdesk Technician</div>
+              <p class="card-desc-short">FSU College of Communication &amp; Information<br>May 2023 – September 2025</p>
+              <ul class="tl-bullets">
+            <li>Resolved day-to-day technical issues for students, faculty, and staff across Windows and macOS devices.</li>
+            <li>Supported account access, software installs, device setup, and basic troubleshooting in a fast-paced support environment.</li>
+            <li>Worked through unclear technical problems methodically to restore functionality and reduce downtime.</li>
+            <li>Documented recurring issues and solutions to make future support faster and more consistent.</li>
+          </ul>
+            </div>
+          </div>
+          <div class="slide" role="group" aria-label="4 of 5">
+            <span class="slide-avatar" aria-hidden="true">FSU</span>
+            <p class="slide-text">B.S. in Information, Communication, and Technology, with a Health Information Technology Certificate.</p>
+            <p class="slide-name">Education</p>
+            <p class="slide-org">Florida State University</p>
+          </div>
+          <blockquote class="slide" role="group" aria-label="5 of 5">
+            <span class="slide-avatar" aria-hidden="true">“</span>
+            <p class="slide-text">If today were the last day of my life, would I want to do what I am about to do today?</p>
+            <p class="slide-name">Steve Jobs</p>
+            <p class="slide-org">Stanford commencement address, 2005</p>
+          </blockquote>
         </div>
-
-        <div class="contact-note">
-          The fastest way to reach me is by email or LinkedIn. I’m open to conversations about health IT, UX-focused digital health, and entry-level technical opportunities.
-          <br>
-          <a href="mailto:j.ziolkowski.co@gmail.com" class="link">Send an email</a>
-        </div>
-
+        <button type="button" class="slider-btn" data-dir="1" aria-label="Next">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
     </div>
   </section>
+  </main>
 
-  <!-- ── FOOTER ─────────────────────────────────────────────────── -->
-  <footer>
-    <div class="footer-inner">
-      <p>Copyright &copy; 2026 Jacob Ziolkowski. Health IT, UX, and Applied IT Support &mdash; Florida State University.</p>
-      <ul class="footer-links" role="list">
-        <li><a href="https://www.linkedin.com/in/jacob-ziolkowski/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://github.com/jacobziolkowski" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="assets/JacobZiolkowski_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
-      </ul>
+  <!-- ── FOOTER: skills + contact ───────────────────────────────── -->
+  <footer id="contact" class="light anchor">
+    <div class="section-inner">
+      <div class="footer-top">
+        <div class="footer-col">
+          <h3>Health IT &amp; UX</h3>
+          <ul>
+            <li><a href="#card-hit-prototype">Health Informatics</a></li>
+            <li><a href="#card-hit-prototype">Patient-Centered Design</a></li>
+            <li><a href="#card-hit-prototype">Digital Health UX</a></li>
+            <li><a href="#card-hit-prototype">Health Data Workflows</a></li>
+            <li><a href="#card-hit-prototype">Health Data Privacy</a></li>
+            <li><a href="#card-hit-prototype">Figma</a></li>
+            <li><a href="#card-hit-prototype">Wireframing</a></li>
+            <li><a href="#card-hit-prototype">Interface Design</a></li>
+            <li><a href="#card-hit-prototype">User-Centered Design</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Web &amp; technical</h3>
+          <ul>
+            <li><a href="#card-fsu-web">HTML</a></li>
+            <li><a href="#card-fsu-web">CSS</a></li>
+            <li><a href="#card-calisthenics-kit">JavaScript</a></li>
+            <li><a href="#card-fsu-web">CMS Content Updates</a></li>
+            <li><a href="#card-fsu-web">Accessibility Fundamentals</a></li>
+            <li><a href="#card-fsu-web">Technical Documentation</a></li>
+            <li><a href="#card-fsu-helpdesk">Troubleshooting</a></li>
+            <li><a href="#card-fsu-helpdesk">Windows &amp; macOS Support</a></li>
+            <li><a href="#card-fsu-helpdesk">Knowledge Base Writing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Professional</h3>
+          <ul>
+            <li><a href="#card-fsu-web">Cross-Functional Communication</a></li>
+            <li><a href="#card-fsu-helpdesk">Structured Problem Solving</a></li>
+            <li><a href="#card-info-arch">Information Architecture</a></li>
+            <li><a href="#card-fsu-web">Content Organization</a></li>
+            <li><a href="#card-fsu-web">Production Support</a></li>
+            <li><a href="#card-fsu-web">Stakeholder Communication</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h2>Contact</h2>
+          <p>What would you like to talk about?</p>
+          <form class="contact-form" id="contact-form">
+            <input type="text" name="subject" aria-label="Subject" placeholder="Subject" required>
+            <button type="submit" class="btn btn-blue">Email me</button>
+          </form>
+          <p class="footer-note">This opens a draft in your email app. You can also reach me directly:</p>
+          <ul>
+            <li><a href="mailto:j.ziolkowski.co@gmail.com">j.ziolkowski.co@gmail.com</a></li>
+            <li><a href="tel:+18603957208">+1 (860) 395-7208</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Jacob Ziolkowski. All rights reserved.</p>
+        <a href="https://www.linkedin.com/in/jacob-ziolkowski/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/jacobziolkowski" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
   </footer>
 
   <div id="card-backdrop"></div>
   <div id="card-expanded"></div>
 
+  <script src="assets/js/shape-grid.js"></script>
+  <script>
+    if (window.ShapeGrid) {
+      ShapeGrid(document.getElementById('hero-grid'), {
+        shape: 'square',
+        direction: 'diagonal',
+        lineColor: '#242426',
+        hoverColor: '#2997ff',
+        fillOpacity: 0.15,
+        cellSize: 40,
+        speed: 0.5
+      });
+    }
+  </script>
   <script>
     // Prevent browser from restoring previous scroll position
     if ('scrollRestoration' in history) {
@@ -1574,247 +1040,45 @@
   </script>
   <script>
     (function () {
-      // ── Skills marquee: duplicate tags within each track ───────
-      document.querySelectorAll('.skills-track').forEach(function (track) {
-        Array.from(track.children).forEach(function (tag) {
-          var clone = tag.cloneNode(true);
-          clone.setAttribute('aria-hidden', 'true');
-          track.appendChild(clone);
-        });
-      });
-
-      // ── Portfolio carousel ─────────────────────────────────────
-      var allCards   = Array.from(document.querySelectorAll('.project-card'));
-      var scrollEl   = document.querySelector('.portfolio-scroll');
-      var dotsWrap   = document.querySelector('.tracker-dots');
-      var prevBtn    = document.querySelector('.carousel-btn[data-dir="-1"]');
-      var nextBtn    = document.querySelector('.carousel-btn[data-dir="1"]');
+      // ── Project tiles ──────────────────────────────────────────
       var lastFocusedCard = null;
-
-      allCards.forEach(function (card) {
-        var title = card.querySelector('.card-title');
-        var titleText = title ? title.textContent.trim() : 'Project';
+      document.querySelectorAll('.project-card').forEach(function (card) {
         card.setAttribute('tabindex', '0');
         card.setAttribute('role', 'button');
-        card.setAttribute('aria-expanded', 'false');
-        card.setAttribute('aria-label', titleText + ' - press Enter or Space for details');
+        card.setAttribute('aria-haspopup', 'dialog');
+        card.setAttribute('aria-label', card.querySelector('.card-title').textContent.trim() + ' - read more');
       });
 
-      // Cache original filter labels
-      document.querySelectorAll('.pf-btn').forEach(function (b) {
-        b.setAttribute('data-label', b.textContent.trim());
-      });
-
-      // ── Helpers ────────────────────────────────────────────────
-      function visibleCards() {
-        return allCards.filter(function (c) { return !c.hidden; });
-      }
-
-      function centeredIndex() {
-        var cards = visibleCards();
-        if (!cards.length) return 0;
-        var mid = scrollEl.getBoundingClientRect().left + scrollEl.clientWidth / 2;
-        var best = 0, bestDist = Infinity;
-        cards.forEach(function (c, i) {
-          var r = c.getBoundingClientRect();
-          var dist = Math.abs((r.left + r.width / 2) - mid);
-          if (dist < bestDist) { bestDist = dist; best = i; }
-        });
-        return best;
-      }
-
-      // Scroll offset that centers card i, measured from real layout so it
-      // stays correct when card width changes at narrow breakpoints.
-      function offsetForIndex(i) {
-        var cards = visibleCards();
-        if (!cards.length) return 0;
-        var idx = Math.max(0, Math.min(i, cards.length - 1));
-        return cards[idx].offsetLeft - cards[0].offsetLeft;
-      }
-
-      function scrollToIndex(i) {
-        if (!visibleCards().length) return;
-        scrollEl.scrollTo({ left: offsetForIndex(i), behavior: 'smooth' });
-      }
-
-      // ── Dot tracker ────────────────────────────────────────────
-      function buildDots() {
-        var cards = visibleCards();
-        dotsWrap.innerHTML = '';
-        cards.forEach(function (_, i) {
-          var d = document.createElement('span');
-          d.className = 'tracker-dot' + (i === 0 ? ' active' : '');
-          d.setAttribute('aria-hidden', 'true');
-          d.addEventListener('click', function () { scrollToIndex(i); });
-          dotsWrap.appendChild(d);
-        });
-      }
-
-      function updateDots() {
-        var dots = dotsWrap.querySelectorAll('.tracker-dot');
-        var idx  = centeredIndex();
-        var n    = visibleCards().length;
-        dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
-        prevBtn.disabled = idx <= 0;
-        nextBtn.disabled = idx >= n - 1;
-      }
-
-      // ── Card scale fan (subtle) ────────────────────────────────
-      function updateCardScales() {
-        var containerRect   = scrollEl.getBoundingClientRect();
-        var containerCenter = containerRect.left + containerRect.width / 2;
-        visibleCards().forEach(function (card) {
-          var r     = card.getBoundingClientRect();
-          var dist  = Math.abs(containerCenter - (r.left + r.width / 2));
-          var ratio = Math.min(dist / (containerRect.width / 2), 1);
-          card.style.transform = 'scale(' + (1 - ratio * 0.08).toFixed(4) + ')';
-          card.style.opacity   = (1 - ratio * 0.5).toFixed(4);
-        });
-      }
-
-      // ── Click-drag to scroll ───────────────────────────────────
-      var isDragging = false;
-      var dragMoved  = false;
-      var dragStartX = 0;
-      var dragScrollLeft = 0;
-
-      scrollEl.addEventListener('mousedown', function (e) {
-        if (e.button !== 0) return;
-        isDragging     = true;
-        dragMoved      = false;
-        dragStartX     = e.clientX;
-        dragScrollLeft = scrollEl.scrollLeft;
-        scrollEl.style.cursor = 'grabbing';
-        scrollEl.style.userSelect = 'none';
-      });
-
-      document.addEventListener('mousemove', function (e) {
-        if (!isDragging) return;
-        var dx = e.clientX - dragStartX;
-        if (Math.abs(dx) > 5) dragMoved = true;
-        scrollEl.scrollLeft = dragScrollLeft - dx;
-      });
-
-      document.addEventListener('mouseup', function () {
-        if (!isDragging) return;
-        isDragging = false;
-        scrollEl.style.cursor = '';
-        scrollEl.style.userSelect = '';
-        // The click event (if any) fires synchronously after mouseup; clear
-        // the flag afterwards so a drag can't swallow an unrelated later click.
-        setTimeout(function () { dragMoved = false; }, 0);
-      });
-
-      // ── Scroll listener ────────────────────────────────────────
-      scrollEl.addEventListener('scroll', function () {
-        requestAnimationFrame(function () {
-          updateCardScales();
-          updateDots();
-        });
-      }, { passive: true });
-
-      // ── Prev / next ────────────────────────────────────────────
-      prevBtn.addEventListener('click', function () { scrollToIndex(centeredIndex() - 1); });
-      nextBtn.addEventListener('click', function () { scrollToIndex(centeredIndex() + 1); });
-
-      // ── Filters ────────────────────────────────────────────────
-      document.querySelector('.portfolio-filters').addEventListener('click', function (e) {
-        var btn = e.target.closest('.pf-btn');
-        if (!btn) return;
-        var filter = btn.getAttribute('data-filter');
-
-        document.querySelectorAll('.pf-btn').forEach(function (b) {
-          var isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          var label = b.getAttribute('data-label');
-          if (isActive && filter !== 'all') {
-            var count = allCards.filter(function (c) { return c.getAttribute('data-category') === filter; }).length;
-            b.textContent = label + ' (' + count + ')';
-          } else {
-            b.textContent = label;
-          }
-        });
-
-        // Strip transforms/transitions before toggling visibility so cards
-        // don't animate in from a stale scale/opacity value
-        allCards.forEach(function (card) {
-          card.style.transition = 'none';
-          card.style.transform  = '';
-          card.style.opacity    = '';
-          card.hidden = filter !== 'all' && card.getAttribute('data-category') !== filter;
-        });
-
-        scrollEl.scrollLeft = 0;
-        void scrollEl.offsetWidth; // force reflow before scale calc
-
-        buildDots();
-        updateCardScales();
-        updateDots();
-
-        requestAnimationFrame(function () {
-          allCards.forEach(function (card) { card.style.transition = ''; });
+      // ── Experience slider ──────────────────────────────────────
+      var slides = Array.from(document.querySelectorAll('.slide'));
+      var slideIndex = 0;
+      document.querySelectorAll('.slider-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          slides[slideIndex].classList.remove('active');
+          slideIndex = (slideIndex + Number(btn.getAttribute('data-dir')) + slides.length) % slides.length;
+          slides[slideIndex].classList.add('active');
         });
       });
-
-      // ── Init ───────────────────────────────────────────────────
-      buildDots();
-      updateCardScales();
-      updateDots();
-
-      // Layout can change without a scroll event (orientation change, window
-      // resize, late font/image load) — keep the fan and dots in sync.
-      var resizeTimer = null;
-      function refreshCarousel() {
-        updateCardScales();
-        updateDots();
-      }
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(refreshCarousel, 80);
+      document.querySelectorAll('.slide-more').forEach(function (btn) {
+        btn.addEventListener('click', function () { openCard(btn.closest('.slide'), btn); });
       });
-      window.addEventListener('load', refreshCarousel);
 
-      // ── Skill tag → focus project in carousel ──────────────────
-      document.querySelector('.skills-marquee').addEventListener('click', function (e) {
-        var tag = e.target.closest('.skill-tag[data-project]');
-        if (!tag) return;
-        var firstId = tag.getAttribute('data-project').split(',')[0].trim();
-        var card = document.getElementById(firstId);
-        if (!card) return;
-
-        // Reset filter UI to All
-        document.querySelectorAll('.pf-btn').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
-          b.textContent = b.getAttribute('data-label');
-        });
-
-        allCards.forEach(function (c) {
-          c.style.transition = 'none';
-          c.style.transform  = '';
-          c.style.opacity    = '';
-          c.hidden = false;
-        });
-        void scrollEl.offsetWidth; // reflow
-
-        scrollEl.scrollLeft = offsetForIndex(allCards.indexOf(card));
-
-        buildDots();
-        updateCardScales();
-        updateDots();
-
-        requestAnimationFrame(function () {
-          allCards.forEach(function (c) { c.style.transition = ''; });
-        });
-
-        // Pulse the focused card
-        card.classList.remove('card-pulse');
-        void card.offsetWidth;
-        card.classList.add('card-pulse');
-        card.addEventListener('animationend', function () {
+      // ── Skill links: the anchor scrolls, this highlights the tile ──
+      document.querySelectorAll('.footer-col a[href^="#card-"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var card = document.querySelector(link.getAttribute('href'));
+          if (!card) return;
           card.classList.remove('card-pulse');
-        }, { once: true });
+          void card.offsetWidth;
+          card.classList.add('card-pulse');
+          setTimeout(function () { card.classList.remove('card-pulse'); }, 2400);
+        });
+      });
 
-        document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // ── Contact form: open a prefilled email draft ─────────────
+      document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        location.href = 'mailto:j.ziolkowski.co@gmail.com?subject=' + encodeURIComponent(this.elements.subject.value.trim());
       });
 
       // ── Nav active state on scroll ─────────────────────────────
@@ -1828,6 +1092,10 @@
         var active = sections[0] ? sections[0].id : null;
         for (var i = sections.length - 1; i >= 0; i--) {
           if (sections[i].offsetTop <= y) { active = sections[i].id; break; }
+        }
+        // The footer is too short to reach the top, so the page end counts as Contact
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          active = sections[sections.length - 1].id;
         }
         links.forEach(function (a) {
           a.classList.toggle('active', a.getAttribute('data-target') === active);
@@ -1848,16 +1116,15 @@
         document.body.style.overflow = cardOverlayActive ? 'hidden' : '';
       }
 
-      function openCard(card) {
+      function openCard(card, trigger) {
         if (sourceCard) return;
         var rect = card.getBoundingClientRect();
-        lastFocusedCard = card;
-        card.setAttribute('aria-expanded', 'true');
+        lastFocusedCard = trigger || card;
 
         expandedEl.innerHTML = '';
-        Array.from(card.children).forEach(function (child) {
-          expandedEl.appendChild(child.cloneNode(true));
-        });
+        var content = card.querySelector('.card-body').cloneNode(true);
+        content.hidden = false;
+        expandedEl.appendChild(content);
 
         var btn = document.createElement('button');
         btn.className = 'card-expanded-close';
@@ -1886,7 +1153,8 @@
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
             var w = Math.min(760, window.innerWidth  * 0.92);
-            var h = Math.min(740, window.innerHeight * 0.88);
+            // Job details are text only, so they get a shorter sheet on wide screens
+            var h = Math.min(trigger && window.innerWidth > 640 ? 500 : 740, window.innerHeight * 0.88);
             expandedEl.style.transition = '';
             expandedEl.style.top    = Math.max(20, (window.innerHeight - h) / 2) + 'px';
             expandedEl.style.left   = ((window.innerWidth  - w) / 2) + 'px';
@@ -1927,7 +1195,6 @@
             expandedEl.classList.remove('expanding');
             expandedEl.innerHTML = '';
             expandedEl.removeAttribute('style');
-            sc.setAttribute('aria-expanded', 'false');
             syncOverlayState();
 
             var body = sc.querySelector('.card-body');
@@ -1955,12 +1222,11 @@
         }, 160);
       }
 
-      // Any tile opens on click; a drag never counts as a click.
+      // Any tile opens on click.
       document.querySelector('.portfolio-grid').addEventListener('click', function (e) {
         if (sourceCard) return;
-        if (dragMoved) { dragMoved = false; return; }
         var card = e.target.closest('.project-card');
-        if (!card || card.hidden) return;
+        if (!card) return;
         openCard(card);
       });
 
