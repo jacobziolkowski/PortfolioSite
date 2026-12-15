@@ -207,6 +207,14 @@
       -webkit-mask-image: var(--mask);
       mask-image: var(--mask);
     }
+    /* Fade to black before the quote instead of ending in a hard edge */
+    .hero-waves::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 180px;
+      background: linear-gradient(transparent, var(--black));
+    }
     #homepage .section-inner {
       position: relative;
       display: grid;
@@ -243,8 +251,20 @@
       margin-bottom: 12px;
     }
     .hero-headline { font-size: clamp(44px, 6.4vw, 64px); margin-bottom: 22px; }
-    .hero-body { color: #a1a1a6; margin-bottom: 30px; }
+    .hero-body { color: #a1a1a6; margin-bottom: 14px; }
+    .hero-proof {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--gray-on-dark);
+      margin-bottom: 30px;
+    }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ── Quote between hero and projects ─────────────────────────── */
+    .quote-bar { padding: 56px 24px; text-align: center; }
+    .quote-bar p { max-width: 24em; margin: 0 auto 14px; line-height: 1.25; text-wrap: balance; }
+    .quote-bar cite { font-style: normal; color: var(--gray-on-dark); }
 
     /* ── Projects: six tiles ─────────────────────────────────────── */
     #portfolio { padding: 88px 0 96px; }
@@ -252,6 +272,15 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
+    }
+    .grid-label {
+      grid-column: 1 / -1;
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--gray-on-light);
+      margin-top: 20px;
     }
     .project-card {
       background: var(--white);
@@ -288,6 +317,7 @@
       letter-spacing: -0.224px;
       color: var(--gray-on-light);
       margin-bottom: 20px;
+      text-wrap: balance;
     }
     .card-cta {
       font-size: 14px;
@@ -399,6 +429,8 @@
       background: var(--gray-on-light);
       opacity: 0.55;
     }
+
+    #card-expanded .card-title + .tl-bullets { margin-top: 20px; }
 
     @keyframes card-pulse {
       0%   { outline-color: transparent; outline-offset: 0px; }
@@ -628,21 +660,8 @@
       text-decoration: none;
     }
     .footer-col a:hover { color: var(--blue-link); text-decoration: underline; text-underline-offset: 2px; }
-    .contact-form { display: flex; gap: 8px; margin: 14px 0; }
-    .contact-form input {
-      flex: 1;
-      min-width: 0;
-      font: inherit;
-      font-size: 16px;
-      color: var(--near-black);
-      background: var(--white);
-      border: 1px solid #86868b;
-      border-radius: 10px;
-      padding: 10px 14px;
-    }
-    .contact-form input::placeholder { color: var(--gray-on-light); }
-    .contact-form .btn { font-size: 14px; padding: 12px 18px; white-space: nowrap; }
-    .footer-contact .footer-note { font-size: 12px; letter-spacing: -0.12px; margin-bottom: 14px; }
+    .footer-contact p { margin-bottom: 12px; }
+    .footer-contact a { font-size: 17px; color: var(--blue-link); }
     .footer-bottom {
       display: flex;
       flex-wrap: wrap;
@@ -661,6 +680,11 @@
     .footer-bottom a:hover { text-decoration: underline; }
 
     /* ── Responsive ──────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      /* Two tidy lines, instead of wrapping after a dot */
+      .hero-proof span { display: block; }
+      .hero-proof .hero-proof-sep { display: none; }
+    }
     @media (max-width: 860px) {
       .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -721,8 +745,8 @@
       <a href="#homepage" class="nav-brand" aria-label="Jacob Ziolkowski"><span class="nav-brand-full">Jacob Ziolkowski</span><span class="nav-brand-short" aria-hidden="true">JZ</span></a>
       <ul class="nav-links" role="list">
         <li><a href="#homepage"   data-target="homepage" class="active">Home</a></li>
-        <li><a href="#experience" data-target="experience">Experience</a></li>
         <li><a href="#portfolio"  data-target="portfolio">Projects</a></li>
+        <li><a href="#experience" data-target="experience">Experience</a></li>
         <li><a href="#contact"    data-target="contact">Contact</a></li>
       </ul>
       <a href="assets/JacobZiolkowski_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-blue nav-btn">Resume</a>
@@ -740,113 +764,34 @@
       <div class="hero-copy">
         <p class="hero-eyebrow">Hardware, RF &amp; IT Systems</p>
         <h1 id="hero-heading" class="hero-headline t-hero">Jacob Ziolkowski</h1>
-        <p class="hero-body t-body">
-          I’m an FSU ICT graduate (August 2026) who builds hardware: ESP32 wireless survey tools, embedded displays, and macOS utilities. Behind that is hospital IT experience at HCA Florida, where I helped close 97 tickets and deployed about 25 devices in a 180‑hour internship, plus more than two years of university IT support.
-        </p>
+        <p class="hero-body t-body">I build things that listen.</p>
+        <p class="hero-proof"><span>97 tickets · ~25 devices</span><span class="hero-proof-sep"> · </span><span>HCA Florida · FSU ’26</span></p>
         <div class="hero-ctas">
-          <a href="#portfolio" class="btn btn-blue">View projects</a>
-          <a href="#contact" class="btn btn-outline-dark">Get in touch</a>
+          <a href="#portfolio" class="btn btn-blue">Projects</a>
+          <a href="#contact" class="btn btn-outline-dark">Contact</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── EXPERIENCE ─────────────────────────────────────────────── -->
-  <section id="experience" class="section dark anchor" aria-labelledby="experience-heading">
-    <div class="experience-waves" id="experience-waves" aria-hidden="true"></div>
-    <div class="section-inner">
-      <h2 id="experience-heading" class="visually-hidden">Experience</h2>
-      <div class="slider">
-        <button type="button" class="slider-btn" data-dir="-1" aria-label="Previous">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="slides" aria-live="polite">
-          <div id="job-hca" class="slide active" role="group" aria-label="1 of 5">
-            <p class="slide-place">HCA Florida St. Petersburg Hospital</p>
-            <p class="slide-text">Helped close 97 help desk tickets and deployed about 25 workstations and mobile devices during a 180‑hour hospital IT internship, both well above target.</p>
-            <p class="slide-name">Health Informatics Intern</p>
-            <p class="slide-org">May 2026 – July 2026</p>
-            <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about Health Informatics Intern">Read more</button>
-            <div class="card-body" hidden>
-              <div class="card-title">Health Informatics Intern</div>
-              <p class="card-desc-short">HCA Florida St. Petersburg Hospital<br>May 2026 – July 2026</p>
-              <ul class="tl-bullets">
-            <li>Helped close 97 help desk tickets (target: 40–60) during a 180-hour hospital IT internship.</li>
-            <li>Imaged, configured, and deployed ~25 workstations and mobile devices (target: 10–15) for clinical and administrative staff.</li>
-            <li>Shadowed the Director of Clinical Informatics on MEDITECH Expanse workflows and how they affect frontline care. This was observation only, in a non-PHI environment.</li>
-            <li>Supported emergency department modernization (moves, adds, changes) and assisted with a Nutanix installation.</li>
-            <li>Rated “exceeds expectations” in every category; recognized by the Directors of Clinical Informatics, Respiratory Therapy, and Inpatient Services.</li>
-          </ul>
-            </div>
-          </div>
-          <div id="job-fsu-its" class="slide" role="group" aria-label="2 of 5">
-            <p class="slide-place">Florida State University <br>Information Technology Services</p>
-            <p class="slide-text">Updated and repaired live university web pages, and turned department requests into CMS changes.</p>
-            <p class="slide-name">Web Admin Assistant</p>
-            <p class="slide-org">September 2025 – April 2026</p>
-            <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about Web Admin Assistant">Read more</button>
-            <div class="card-body" hidden>
-              <div class="card-title">Web Admin Assistant</div>
-              <p class="card-desc-short">Florida State University — Information Technology Services<br>September 2025 – April 2026</p>
-              <ul class="tl-bullets">
-            <li>Updated public-facing university web content.</li>
-            <li>Turned department requests into CMS changes while keeping university branding intact.</li>
-            <li>Fixed formatting issues, broken links, and inconsistent content on live pages.</li>
-            <li>Helped standardize repeatable content update workflows.</li>
-          </ul>
-              <a class="card-resource-link" style="margin-top: 20px" href="assets/images/Jacob_Ziolkowski_ITS_Poster.pdf" target="_blank" rel="noopener">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                View Spring 2026 ITS internship poster (PDF)
-              </a>
-            </div>
-          </div>
-          <div id="job-fsu-cci" class="slide" role="group" aria-label="3 of 5">
-            <p class="slide-place">Florida State University <br>College of Communication &amp; Information</p>
-            <p class="slide-text">Resolved day-to-day technical issues for students, faculty, and staff across Windows and macOS devices.</p>
-            <p class="slide-name">IT Helpdesk Technician</p>
-            <p class="slide-org">May 2023 – September 2025</p>
-            <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about IT Helpdesk Technician">Read more</button>
-            <div class="card-body" hidden>
-              <div class="card-title">IT Helpdesk Technician</div>
-              <p class="card-desc-short">FSU College of Communication &amp; Information<br>May 2023 – September 2025</p>
-              <ul class="tl-bullets">
-            <li>Resolved day-to-day technical issues for students, faculty, and staff on Windows and macOS.</li>
-            <li>Supported account access, software installs, and device setup.</li>
-            <li>Documented recurring issues and fixes so they could be solved faster the next time.</li>
-          </ul>
-            </div>
-          </div>
-          <div class="slide" role="group" aria-label="4 of 5">
-            <p class="slide-place">Florida State University</p>
-            <p class="slide-text">B.S. in Information, Communication, and Technology, with a Health Information Technology Certificate.</p>
-            <p class="slide-name">Education</p>
-            <p class="slide-org">August 2026</p>
-          </div>
-          <div class="slide" role="group" aria-label="5 of 5">
-            <p class="slide-place">CITI Program</p>
-            <p class="slide-text">Biomedical/Clinical training for FSU faculty, staff, and students.</p>
-            <p class="slide-name">Certification</p>
-            <p class="slide-org">Issued February 2024<br>Expires February 2027</p>
-          </div>
-        </div>
-        <button type="button" class="slider-btn" data-dir="1" aria-label="Next">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </div>
-  </section>
+  <!-- ── QUOTE ──────────────────────────────────────────────────── -->
+  <blockquote class="quote-bar dark">
+    <p class="t-subhead">“If today were the last day of my life, would I want to do what I am about to do today?”</p>
+    <cite class="t-caption">Steve Jobs</cite>
+  </blockquote>
 
   <!-- ── PROJECTS ───────────────────────────────────────────────── -->
   <section id="portfolio" class="section light anchor" aria-labelledby="portfolio-heading">
     <div class="section-inner">
-      <h2 id="portfolio-heading" class="section-line t-subhead">Hardware builds, macOS tools, and web and health design projects.</h2>
+      <h2 id="portfolio-heading" class="section-line t-subhead">Projects</h2>
       <div class="portfolio-grid">
 
+        <!-- [FILL: photo of the build; repo link] -->
         <article class="project-card" id="card-wifi-logger">
           <div class="card-body">
             <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
             <div class="card-title">ESP32 Passive WiFi Survey Logger</div>
-            <p class="card-desc-short">A battery-powered RF survey tool that listens for WiFi probe requests, filters them by manufacturer, and logs them on the device.</p>
+            <p class="card-desc-short">Listens for WiFi devices. Never transmits.</p>
             <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <div class="card-desc-col">
@@ -867,15 +812,16 @@
           </div>
         </article>
 
+        <!-- [FILL: GIF of the eyes; repo link] -->
         <article class="project-card" id="card-pepper">
           <div class="card-body">
             <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-            <div class="card-title">Pepper — ESP32 Desk Companion</div>
-            <p class="card-desc-short">A small desk companion with animated eyes on an OLED screen, controlled from a web dashboard over Wi‑Fi.</p>
+            <div class="card-title">Pepper</div>
+            <p class="card-desc-short">ESP32 desk companion with a face you control from a browser.</p>
             <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <div class="card-desc-col">
-                <p class="card-desc"><strong>Problem.</strong> Build a small desk device with a face that can be controlled from a browser.</p>
+                <p class="card-desc"><strong>Goal.</strong> Build a small desk device with a face that can be controlled from a browser.</p>
                 <p class="card-desc"><strong>What I built.</strong> An ESP32 WROOM and an OLED display on a breadboard, with animated eyes and a web dashboard served over Wi‑Fi. I started from an Instructables desktop companion tutorial and extended it.</p>
                 <p class="card-desc"><strong>Result.</strong> A working breadboard build. The next version moves to an M5Stack Cardputer ADV.</p>
               </div>
@@ -889,11 +835,12 @@
           </div>
         </article>
 
+        <!-- [FILL: photo of the TV display; repo link] -->
         <article class="project-card" id="card-fieldstation">
           <div class="card-body">
             <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            <div class="card-title">FieldStation — macOS Dashboard</div>
-            <p class="card-desc-short">A Swift menu bar app that turns a 32‑inch portrait TV into an ambient display for calendar, reminders, and weather.</p>
+            <div class="card-title">FieldStation</div>
+            <p class="card-desc-short">Turns a 32" TV into an ambient Mac dashboard.</p>
             <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <div class="card-desc-col">
@@ -911,11 +858,13 @@
           </div>
         </article>
 
+        <h3 class="grid-label">Other</h3>
+
         <article class="project-card" id="card-calisthenics-kit">
           <div class="card-body">
             <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
             <div class="card-title">Calisthenics Kit</div>
-            <p class="card-desc-short">A live weekly bodyweight training site with day-by-day sessions and a stretching guide.</p>
+            <p class="card-desc-short">Bodyweight program built for mid-workout reading.</p>
             <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <div class="card-desc-col">
@@ -941,11 +890,12 @@
           </div>
         </article>
 
+        <!-- [FILL: Figma link] -->
         <article class="project-card" id="card-skinsync">
           <div class="card-body">
             <svg class="card-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <div class="card-title">SkinSync — Mobile Health Concept</div>
-            <p class="card-desc-short">A Figma concept for an app that helps people track a chronic skin condition between appointments.</p>
+            <div class="card-title">SkinSync</div>
+            <p class="card-desc-short">Figma concept for tracking skin conditions between appointments.</p>
             <span class="card-cta">Read more</span>
             <div class="card-media-row">
               <div class="card-desc-col">
@@ -967,6 +917,88 @@
       </div>
     </div>
   </section>
+
+  <!-- ── EXPERIENCE ─────────────────────────────────────────────── -->
+  <section id="experience" class="section dark anchor" aria-labelledby="experience-heading">
+    <div class="experience-waves" id="experience-waves" aria-hidden="true"></div>
+    <div class="section-inner">
+      <h2 id="experience-heading" class="visually-hidden">Experience</h2>
+      <div class="slider">
+        <button type="button" class="slider-btn" data-dir="-1" aria-label="Previous">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="slides" aria-live="polite">
+          <div id="job-hca" class="slide active" role="group" aria-label="1 of 6">
+            <p class="slide-place">HCA Florida St. Petersburg</p>
+            <p class="slide-text">97 tickets. ~25 devices. Both above target.</p>
+            <p class="slide-name">Health Informatics Intern</p>
+            <p class="slide-org">May–Jul 2026</p>
+            <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about Health Informatics Intern">Read more</button>
+            <div class="card-body" hidden>
+              <div class="card-title">HCA Florida St. Petersburg Hospital</div>
+              <ul class="tl-bullets">
+                <li>97 tickets — target 40–60.</li>
+                <li>Imaged + deployed ~25 workstations and mobile devices — target 10–15.</li>
+                <li>Shadowed clinical informatics on MEDITECH Expanse. ED modernization. Nutanix install assist. Rated “exceeds” in every category.</li>
+              </ul>
+            </div>
+          </div>
+          <div id="job-fsu-its" class="slide" role="group" aria-label="2 of 6">
+            <p class="slide-place">FSU ITS</p>
+            <p class="slide-text">Drupal. SiteImprove. Accessibility tracking.</p>
+            <p class="slide-name">Web Admin Assistant</p>
+            <p class="slide-org">2025–2026</p>
+            <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about Web Admin Assistant">Read more</button>
+            <div class="card-body" hidden>
+              <div class="card-title">FSU Information Technology Services</div>
+              <ul class="tl-bullets">
+                <li>SiteImprove accessibility exports.</li>
+                <li>Drupal site inventory.</li>
+                <li>Weekly status updates.</li>
+              </ul>
+              <a class="card-resource-link" style="margin-top: 20px" href="assets/images/Jacob_Ziolkowski_ITS_Poster.pdf" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Spring 2026 poster (PDF)
+              </a>
+            </div>
+          </div>
+          <div id="job-fsu-cci" class="slide" role="group" aria-label="3 of 6">
+            <p class="slide-place">FSU CCI</p>
+            <p class="slide-text">100+ users. Windows + macOS.</p>
+            <p class="slide-name">IT Helpdesk</p>
+            <p class="slide-org">2023–2025</p>
+            <button type="button" class="slide-more" aria-haspopup="dialog" aria-label="Read more about IT Helpdesk">Read more</button>
+            <div class="card-body" hidden>
+              <div class="card-title">FSU College of Communication &amp; Information</div>
+              <ul class="tl-bullets">
+                <li>Remote + on-site.</li>
+                <li>Account access. Device provisioning. System updates.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide" role="group" aria-label="4 of 6">
+            <p class="slide-place">Konstant Design</p>
+            <p class="slide-text">300+ units per shift.</p>
+            <p class="slide-name">Manufacturing Technician</p>
+            <p class="slide-org">2026–now</p>
+          </div>
+          <div class="slide" role="group" aria-label="5 of 6">
+            <p class="slide-place">FSU</p>
+            <p class="slide-text">B.S. ICT, Health IT certificate</p>
+            <p class="slide-org">Aug 2026</p>
+          </div>
+          <div class="slide" role="group" aria-label="6 of 6">
+            <p class="slide-place">CITI</p>
+            <p class="slide-text">Biomedical/Clinical</p>
+            <p class="slide-org">Valid to Feb 2027</p>
+          </div>
+        </div>
+        <button type="button" class="slider-btn" data-dir="1" aria-label="Next">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
   </main>
 
   <!-- ── FOOTER: skills + contact ───────────────────────────────── -->
@@ -974,48 +1006,36 @@
     <div class="section-inner">
       <div class="footer-top">
         <div class="footer-col">
-          <h3>Hardware &amp; Embedded</h3>
+          <h3>Hardware</h3>
           <ul>
             <li><a href="#card-wifi-logger">ESP32</a></li>
             <li><a href="#card-wifi-logger">PlatformIO</a></li>
-            <li><a href="#card-wifi-logger">WiFi Promiscuous-Mode Capture</a></li>
-            <li><a href="#card-wifi-logger">LittleFS</a></li>
-            <li><a href="#card-pepper">OLED Displays</a></li>
-            <li><a href="#card-pepper">Breadboard Prototyping</a></li>
+            <li><a href="#card-wifi-logger">WiFi Capture</a></li>
+            <li><a href="#card-pepper">OLED</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h3>Software</h3>
           <ul>
             <li><a href="#card-fieldstation">Swift</a></li>
-            <li><a href="#card-fieldstation">EventKit</a></li>
-            <li><a href="#card-calisthenics-kit">HTML</a></li>
-            <li><a href="#card-calisthenics-kit">CSS</a></li>
-            <li><a href="#card-calisthenics-kit">JavaScript</a></li>
+            <li><a href="#card-calisthenics-kit">HTML + CSS + JS</a></li>
             <li><a href="#card-skinsync">Figma</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3>IT &amp; Systems</h3>
+          <h3>Systems</h3>
           <ul>
-            <li><a href="#job-fsu-cci">Windows &amp; macOS Support</a></li>
-            <li><a href="#job-hca">Device Imaging &amp; Deployment</a></li>
-            <li><a href="#job-hca">Nutanix (assisted install)</a></li>
-            <li><a href="#job-hca">MEDITECH Expanse (exposure)</a></li>
-            <li><a href="#job-fsu-its">CMS Content Updates</a></li>
+            <li><a href="#job-fsu-cci">Windows + macOS</a></li>
+            <li><a href="#job-hca">Imaging + Deployment</a></li>
+            <li><a href="#job-fsu-its">Drupal + SiteImprove</a></li>
+            <li><a href="#job-hca">Nutanix (assisted)</a></li>
+            <li><a href="#job-hca">MEDITECH Expanse (shadowed)</a></li>
           </ul>
         </div>
         <div class="footer-col footer-contact">
           <h2>Contact</h2>
-          <p>Hiring for hardware, IT, or field tech roles? Let’s talk.</p>
-          <form class="contact-form" id="contact-form">
-            <input type="text" name="subject" aria-label="Subject" placeholder="Subject" required>
-            <button type="submit" class="btn btn-blue">Email me</button>
-          </form>
-          <p class="footer-note">This opens a draft in your email app. You can also reach me directly:</p>
-          <ul>
-            <li><a href="mailto:j.ziolkowski.co@gmail.com">j.ziolkowski.co@gmail.com</a></li>
-          </ul>
+          <p>Open to hardware, IT, and field tech roles.</p>
+          <a href="mailto:j.ziolkowski.co@gmail.com">j.ziolkowski.co@gmail.com</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -1120,12 +1140,6 @@
         });
       });
 
-      // ── Contact form: open a prefilled email draft ─────────────
-      document.getElementById('contact-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        location.href = 'mailto:j.ziolkowski.co@gmail.com?subject=' + encodeURIComponent(this.elements.subject.value.trim());
-      });
-
       // ── Nav active state on scroll ─────────────────────────────
       var links    = Array.from(document.querySelectorAll('.nav-links a[data-target]'));
       var sections = links.map(function (a) {
@@ -1133,7 +1147,7 @@
       }).filter(Boolean);
 
       function updateNav () {
-        var y = window.scrollY + 56;
+        var y = window.scrollY + 56 + 2; // nav height, plus slack for fractional section tops
         var active = sections[0] ? sections[0].id : null;
         for (var i = sections.length - 1; i >= 0; i--) {
           if (sections[i].offsetTop <= y) { active = sections[i].id; break; }
@@ -1198,8 +1212,8 @@
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
             var w = Math.min(760, window.innerWidth  * 0.92);
-            // Job details are text only, so they get a shorter sheet on wide screens
-            var h = Math.min(trigger && window.innerWidth > 640 ? 500 : 740, window.innerHeight * 0.88);
+            // Job details are a few short lines, so they get a shorter sheet
+            var h = Math.min(!trigger ? 740 : window.innerWidth > 640 ? 320 : 440, window.innerHeight * 0.88);
             expandedEl.style.transition = '';
             expandedEl.style.top    = Math.max(20, (window.innerHeight - h) / 2) + 'px';
             expandedEl.style.left   = ((window.innerWidth  - w) / 2) + 'px';
